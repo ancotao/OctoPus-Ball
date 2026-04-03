@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .waterfall-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .waterfall-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400" data-icon="sports_tennis">sports_tennis</span>
+<h1 class="font-['Lexend'] font-bold tracking-tight text-on-background text-xl font-black text-slate-800 dark:text-slate-100">OctoPus Ball</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-background" data-icon="notifications">notifications</span>
+</button>
+</div>
+<div class="absolute bottom-0 left-0 bg-slate-200/20 dark:bg-slate-800/20 h-[1px] w-full"></div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-32 px-4 md:px-8 max-w-7xl mx-auto min-h-screen">
+<!-- Header Section -->
+<section class="mb-8 flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-background">Moments <span class="text-primary">动态</span></h2>
+<div class="flex gap-2">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Live</span>
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Top Ranking</span>
+</div>
+</div>
+<p class="text-on-surface-variant font-medium">见证每一个网球瞬间，连接每一位运动同好。</p>
+</section>
+<!-- Waterfall Feed -->
+<div class="waterfall-grid">
+<!-- Moment Card 1: Check-in -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
+<div class="relative">
+<img class="w-full aspect-[3/4] object-cover" data-alt="Close-up of a vibrant yellow tennis ball resting on a professional green court surface with dramatic sunset shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAs34Lav-UrCqems7OD416yTRM3iWi6XokGhD-bDCcyPI_UjG0SLlNCy38wbAOK0s_z6e4KOLgvtRdJcdvQr9Eq6Tl77Qb7EHD-vuAgHMtfdLX4JsEu9Cr7JTuk__1GQVr304VEzd3iganJ8jvEoP1QVfKu-eoUl6NSyArbYyfKnypdspEbpEwgLGlXHoFW_Ng4voxiigStkBDxVc6eHZ7H3SNW5rLEQEVgmkezEUBgAzatXSZlpH0bvGw-ApUBDSWp-8MeePCIak"/>
+<div class="absolute top-3 left-3 bg-white/70 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="text-[10px] font-bold text-on-surface">朝阳网球中心</span>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<p class="text-sm font-semibold leading-snug line-clamp-2">今天状态爆棚！连续击球50次不失误，汗水是最好的勋章。🎾</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline-variant/30 flex items-center justify-center p-[1px]">
+<img class="w-full h-full rounded-full object-cover" data-alt="Portrait of a young athletic male smiling, professional sports photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnVHQhmNx2M4qJcjVWfJ5yF5kWsq1aAaWBe8FkqUcLkcpL7LBue40NvQkM6RgyFAdFAEH6UKlwG6FsJFhyrPVe5F6MvatW4Mq6t2XNISo7nGCOPLR-jMSNZjTxmJ5dYioK7g7QAtgK7tqoMH5iXQUumK-mVvC7vqJFxs5aUJloLAoQe9eMFoWxlZgHhghceJcLfN78MVKEIT1FAUY-PYdaXp01jDn0UjktqTpHcn22YF3pYmEXw6f8g3qUx9rVqdqyZoSqP50W1Jk"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">Li_Tennis</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-bold">128</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Moment Card 2: Level Up -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
+<div class="p-6 bg-gradient-to-br from-primary to-primary-dim text-on-primary relative overflow-hidden flex flex-col items-center justify-center aspect-square text-center">
+<div class="absolute -top-4 -right-4 opacity-10 rotate-12">
+<span class="material-symbols-outlined text-9xl" data-icon="military_tech">military_tech</span>
+</div>
+<span class="material-symbols-outlined text-5xl mb-2" data-icon="military_tech" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<h4 class="font-headline font-black text-2xl italic tracking-tighter">LEVEL UP!</h4>
+<p class="text-xs font-bold opacity-80 mt-1 uppercase tracking-widest">Achieved Pro-II</p>
+<div class="mt-4 bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-[10px] font-bold">
+                        第102次训练完成
+                    </div>
+</div>
+<div class="p-4 space-y-2">
+<p class="text-sm font-semibold leading-snug line-clamp-2">终于晋级 Pro-II 级别！感谢张教练的悉心指导，未来可期。💪</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline-variant/30 flex items-center justify-center p-[1px]">
+<img class="w-full h-full rounded-full object-cover" data-alt="Profile photo of a professional female athlete in sportswear, bright studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjllKGQXLYSAIZP8G0Mky1pr3Sm_C_xBwHnuhDa59dPLjZpTrZA5iX-YUwOGDAJx8u8lNSTVHc1MVy21b1dWmsiGqsdIrhJsDaX57I67uphfE8C5ufZxBV0X9MoXdJc2HpMXpuKUN6wzVxDZt9umPZ6aVYWgs_NSKqHmfeGv36-36rAyYVHkw0VmlC6fIMudfvmiAeJs-0YtxIKLlBOVbZW8eE93K_CQJic30ieMg72kvwAtz6EFe1cnY-fDPy-qExkzh6c4D1-Dw"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">Sophie.W</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-bold">342</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Moment Card 3: Coach Post -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
+<div class="relative">
+<img class="w-full aspect-video object-cover" data-alt="Wide shot of a modern blue and green tennis court with bright daylight and professional tennis gear in the foreground" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1fp59K5D07QeLTlemHnT1hj-vZ2Xvjy6hpma8nmFEGIBTEFSk1GFPLj37vAELptOMaW_PkgbMGQWEsyoOiHKCooC924y2189bQpmuLNEe2pIA-zZb3gYkYumgOKrorWDNyEI6h327hjd-vFuhModuKKLkGBed-SOhqYKzlTjMT1oMifKMjr-_f8du7ziqczMNop4saDX8UAtLqhatPFWHM8v-8qz-6wQVqKdSr0mHN2x2ibBNhXgmnQJTkWI7nwfRCbE_yV8IxAE"/>
+<div class="absolute top-3 left-3 bg-secondary text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-lg">
+                        COACH TIPS
+                    </div>
+</div>
+<div class="p-4 space-y-2">
+<p class="text-sm font-semibold leading-snug line-clamp-2">正手击球的三个关键点：转体、引拍、随挥。大家在今天的训练中注意到了吗？</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline-variant/30 flex items-center justify-center p-[1px]">
+<img class="w-full h-full rounded-full object-cover" data-alt="Friendly male tennis coach portrait, wearing a professional polo shirt and a cap" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN5W8CZ9kceXKSXjra5xkepyTgozMiJWNMFvsFzhLlGlv7p4Q7HpgIFvL-AHhi37e0l-wbKHcbaYqdMv9NIJOpi_Q2XvuU_bTA6aZjDAw-An115XZ0VKNb0OPl-X9orZc_H6MLfW70CtoRknPfcXClNHuff2Bil0gZDcUbC6zsS4pFDKdgxuChmKzVj16fMiy63roI1gZyDDnSGA494y2TQlokTG56dPzGn6UlsuMbqjdkfEe1RUjeeJ7ovOypWsxGbLmuqEIMyAo"/>
+</div>
+<span class="text-[10px] font-bold text-primary font-black uppercase">Coach Wang</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[10px] font-bold">56</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Moment Card 4: Equipment -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
+<div class="relative">
+<img class="w-full aspect-[3/4] object-cover" data-alt="Professional tennis racket resting on the court ground with high-tech details and bright morning lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASAiW4wX4rK9tQrvzZCeMqlpG4tGwdoXT8TiFZOFK-V8AZUZj9LuhWx-Mt3w90WIfUwODHzX9C8-OXeRTAoj-Iw4mc7jHjyhSwLFTTVT0K7wcvX6kk4wtfaVEKwmuiZt1L6SnV1LFFAfLmvRBywRux1sF3ZKRH6hmvMn-4Mx0PM9h530n79h5SF7NdUqf3XZdOysOtQf6_GgauEC1J3jDTfByShSC-EzATTVZTCYee0at4heubQbVdIf9J570tRr4czJuK-xBHuc0"/>
+</div>
+<div class="p-4 space-y-2">
+<p class="text-sm font-semibold leading-snug line-clamp-2">新球拍到手，迫不及待想上场试一下手感！有人今晚约球吗？🏸</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline-variant/30 flex items-center justify-center p-[1px]">
+<img class="w-full h-full rounded-full object-cover" data-alt="Young energetic woman athlete portrait in natural outdoor light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1M1sinVhUx-8WsNFkimz9euhGs4JiwCube-HReZVSI_VjQUAg3n4JOnL5_ybPzO8e6q9XZF7uxLPIy72i1QNzQ7giy2qCYULnFRx2_NBsJ1iUV_VbZ1wnkKjfn1s0G9qQEKoZ6bL4WR_HCI7L1-VXubzWAueSGwL9m13jySjIp0sbwwdzTh2ekJiktabZZaDK4NOLS_ej0HCIjwJzcfVzee31h2nl_Yqkg0iFRBtX4wfvb2Ac7knXOZUG4Dos2lu2Xz1TptVzYus"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">TennisGirl_99</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-bold">89</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Moment Card 5: Stats -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden flex flex-col hover:scale-[1.02] transition-transform duration-300">
+<div class="p-6 bg-surface-container-high relative overflow-hidden flex flex-col justify-end aspect-[3/4]">
+<div class="space-y-1">
+<h5 class="text-primary font-black text-4xl font-headline tracking-tighter">98%</h5>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Training Accuracy</p>
+</div>
+<div class="mt-4 space-y-2">
+<div class="h-1 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98%]"></div>
+</div>
+<div class="flex justify-between text-[8px] font-bold text-on-surface-variant">
+<span>SESSION #42</span>
+<span>PEAK PERFORMANCE</span>
+</div>
+</div>
+</div>
+<div class="p-4 space-y-2">
+<p class="text-sm font-semibold leading-snug line-clamp-2">今日训练报告：击球准确率稳步提升。科学训练才是硬道理。</p>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full border border-dashed border-outline-variant/30 flex items-center justify-center p-[1px]">
+<img class="w-full h-full rounded-full object-cover" data-alt="Close-up face of a focused male athlete, dramatic high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdUe6USRVe00I14Op9pWutGbTuxt4kDiVeH3_mJR8ASsKa8McS8Y-AdcekYuz0v07y5v30oqqTn2VMc0iHy2BFoBkYhxr_JD_VZ-tNG8JVpUBrjwd9gdRJqxFtTw7sxE3fmKxaGXCjo7fAz4GYQRO4InMB_PVJtG5l0cd9L4clywguqTInbsx2YI7Yj7wbhGcGujXlEezXwoHjNUtSD2poA3T0rtvuVJ-tHdfjiIMEgXSjci5orwOSVB5OixaOIJTHq2baFtpqe-8"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">DataMaster</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="favorite">favorite</span>
+<span class="text-[10px] font-bold">210</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-32 right-6 z-40 bg-gradient-to-br from-primary to-primary-dim text-on-primary-fixed p-4 rounded-full shadow-[0_12px_32px_rgba(0,106,52,0.3)] flex items-center gap-2 hover:scale-110 active:scale-95 transition-all duration-300">
+<span class="material-symbols-outlined font-bold" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-bold text-sm">分享成就</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-12px_32px_rgba(37,47,61,0.06)] rounded-t-[24px]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="sports_tennis">sports_tennis</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">教练</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="handshake">handshake</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">搭子</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-100 rounded-[16px] px-5 py-2 active:scale-105 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="diversity_2" style="font-variation-settings: 'FILL' 1;">diversity_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">动态</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="card_membership">card_membership</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">会员</span>
+</a>
+</nav>
+</body></html>

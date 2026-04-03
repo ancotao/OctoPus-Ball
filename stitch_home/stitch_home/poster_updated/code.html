@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #006a34 0%, #6dfe9c 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container">
+<!-- Top Navigation suppressed for focus on poster -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400" data-icon="sports_tennis">sports_tennis</span>
+<span class="font-headline font-bold tracking-tight text-xl text-slate-800 dark:text-slate-100">OctoPus Ball</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full surface-container-low hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+</header>
+<main class="min-h-screen pt-24 pb-32 px-6 flex flex-col items-center">
+<!-- Achievement Poster Container -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-[32px] overflow-hidden shadow-[0_32px_64px_rgba(37,47,61,0.12)] relative">
+<!-- Hero Visual Section -->
+<div class="relative h-[320px] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="energetic athlete performing a powerful athletic movement in a high-tech neon lit gym with smoke effects and vibrant green highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfTv99Jkyv-EJVA4A_88hnPKeS2Glc9heE0tE-VejkdwsKYv5b21LpkjRBKUvNZmwnvu_djGow-GWKdywZR35KFujijfkOguP0NvP18OWQI2oA7CRiABjqWoYw10KNC78FU9KXq9hY-jrncQlia1_zzTaeTs5E4MLWGTEVWu53Oj8fd9vL-8-eYz0jznZuiGUaSRCXsigAkRDLTavVIVrf-wk0Gl-R4_-ZSGEv4ugVrdG9WIWPxryh0_sdhYDfGVhHkMAOFgdmOf8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+<!-- Rank Badge Overlay -->
+<div class="absolute top-6 left-6 flex flex-col gap-1">
+<div class="bg-primary px-4 py-1 rounded-full w-fit">
+<span class="text-on-primary font-headline font-bold text-xs tracking-widest uppercase">MONTHLY REPORT</span>
+</div>
+<h1 class="font-headline text-4xl font-black text-on-background leading-tight">运动成就</h1>
+</div>
+<div class="absolute bottom-4 left-6">
+<div class="flex items-center gap-2 px-3 py-1.5 glass-panel rounded-full border border-white/20">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="text-sm font-bold text-on-background">当前等级: Sporty Pro</span>
+</div>
+</div>
+</div>
+<!-- Content Canvas -->
+<div class="px-8 pb-10 space-y-8">
+<!-- Bento Grid Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-5 rounded-[24px] space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-outline uppercase tracking-wider">运动时长</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="timer">timer</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-headline font-extrabold text-on-background">1,240</span>
+<span class="text-sm font-bold text-on-surface-variant">MIN</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-[24px] space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-outline uppercase tracking-wider">消耗热量</span>
+<span class="material-symbols-outlined text-error text-xl" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-3xl font-headline font-extrabold text-on-background">15.8</span>
+<span class="text-sm font-bold text-on-surface-variant">KCAL</span>
+</div>
+</div>
+<div class="col-span-2 bg-primary-container/30 p-5 rounded-[24px] flex items-center justify-between">
+<div class="space-y-1">
+<span class="text-xs font-bold text-on-primary-container uppercase tracking-wider">本月获得勋章</span>
+<div class="flex -space-x-3 mt-2">
+<div class="w-10 h-10 rounded-full border-2 border-white kinetic-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="bolt">bolt</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-tertiary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="stars">stars</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-on-background flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm" data-icon="military_tech">military_tech</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-4xl font-headline font-black text-on-primary-container">12</span>
+<p class="text-xs font-bold text-on-primary-container/60">枚勋章</p>
+</div>
+</div>
+</div>
+<!-- Personal Quote / Summary -->
+<div class="relative p-6 bg-surface-container rounded-[24px] border-l-4 border-primary">
+<span class="material-symbols-outlined absolute -top-3 -left-1 text-primary/20 text-5xl" data-icon="format_quote">format_quote</span>
+<p class="text-lg font-bold leading-relaxed text-on-background italic">
+                        “汗水是努力的见证，每一分钟的坚持都在塑造更好的自己。”
+                    </p>
+<div class="mt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="portrait of a confident athletic young woman smiling, natural lighting, high resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn-E53m9_Ot_tleNrT9yybZ7c-ilO6iIPgnRLYvAWoTC7RcEv9IuNSXvYND66F6x3CGtlj7u9iwQUu02Istp4bZb2NFc0donaVWnFvdNf4eK5xXU_fNnEZD41s-uwPaWigQ56aBhTWNe3Ch1ka80x9inTdVJvIAlK9k9NobRrtEsyLpekkZz6XJoJhV13X22ThSNgU08pndjFdWHGb4IkrBR7CyooD3MaDMYhom2kmrUx6D9xshutoLdZxHg4FYMKGi0my4bMTLDo"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-background">李默然</p>
+<p class="text-xs text-on-surface-variant font-medium">OctoPus Ball 铂金会员</p>
+</div>
+</div>
+</div>
+<!-- QR Code Branding Area -->
+<div class="flex items-end justify-between pt-4">
+<div class="space-y-1">
+<p class="text-xs font-bold text-outline tracking-widest uppercase">扫描进入小程序</p>
+<p class="text-sm font-black text-on-background">开启你的运动新篇章</p>
+</div>
+<div class="p-2 bg-white rounded-xl shadow-sm">
+<img class="w-16 h-16 object-contain" data-alt="a clean professional QR code on a white background with a small green tennis ball icon in the center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW0LxI2Nn12h19j21nAZVPzLo0nSTrBintqXs9owPjB4XRZD_nc3RYla7Nbfq41RzX6Qzkw5mPo5SYorLIBbk8N3T-FQ4H7TKmViI-mznMYlw19ezIyAfEF_EsQnNKzrtXJzaugQ5XiM1NWAKhms9VuLJzqZfI_qZNXKlfkZlkJZSI8WLXk-1H19AvczmyoSzaZZ7AAbi9Td6_MHObDlOaydrKzA2rBsEGg0MexPM9Yoc7JiSeNKljUyg0iC4Tu1Qe4cYx3jKom4A"/>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Actions suppressed on normal shell, but keeping for this specific poster context -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-t border-outline/10 px-4 pb-6 pt-3">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<button class="flex flex-col items-center gap-1 flex-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-bold">首页</span>
+</button>
+<button class="flex flex-col items-center gap-1 flex-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">sports_handball</span>
+<span class="text-[10px] font-bold">教练</span>
+</button>
+<button class="flex flex-col items-center gap-1 flex-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[10px] font-bold">搭子</span>
+</button>
+<button class="flex flex-col items-center gap-1 flex-1 text-primary">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-[10px] font-bold">动态</span>
+</button>
+<button class="flex flex-col items-center gap-1 flex-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="text-[10px] font-bold">会员</span>
+</button>
+</div>
+</nav>
+</body></html>

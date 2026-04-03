@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OctoPus Ball - 首页</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .marquee { white-space: nowrap; animation: scroll-left 20s linear infinite; }
+        @keyframes scroll-left { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400" style="font-variation-settings: 'FILL' 1;">sports_tennis</span>
+<h1 class="text-xl font-black text-slate-800 dark:text-slate-100 font-headline tracking-tight">OctoPus Ball</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-32 px-4 max-w-md mx-auto space-y-6">
+<!-- Scrolling Bulletin Bar -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden py-3 px-1">
+<div class="flex items-center gap-3">
+<div class="bg-primary px-3 py-1 rounded-lg shrink-0">
+<span class="text-[10px] font-headline font-bold text-on-primary tracking-widest uppercase">Live News</span>
+</div>
+<div class="overflow-hidden relative flex-1">
+<div class="marquee flex gap-8 items-center text-sm font-semibold text-on-surface-variant">
+<span class="flex items-center gap-2">
+<span class="text-primary">●</span> Glory Octo: 张教练晋升高级私教!
+                        </span>
+<span class="flex items-center gap-2">
+<span class="text-primary">●</span> King Octo: 王大明打破单日最高积分!
+                        </span>
+<span class="flex items-center gap-2">
+<span class="text-primary">●</span> Glory Octo: 周末网球赛开始报名
+                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Venue Heatmap Section -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-2xl font-black font-headline tracking-tight text-on-background">场馆实时热力图</h2>
+<p class="text-primary font-bold text-sm">当前店内: 120 人</p>
+</div>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+                    全部视角 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Heatmap Container -->
+<div class="relative bg-surface-container-low rounded-[2rem] p-4 h-[380px] overflow-hidden flex flex-col gap-4">
+<!-- Map UI -->
+<div class="relative flex-1 bg-surface-container-lowest rounded-[1.5rem] p-6 grid grid-cols-2 grid-rows-3 gap-3">
+<!-- Basketball Zone -->
+<div class="bg-primary/5 border border-primary/20 rounded-2xl p-3 relative flex flex-col justify-between overflow-hidden">
+<div class="absolute inset-0 opacity-20">
+<div class="w-24 h-24 bg-primary-container rounded-full blur-3xl -top-4 -right-4 absolute"></div>
+</div>
+<span class="text-xs font-black font-headline relative">篮球 A 区</span>
+<div class="relative">
+<span class="text-xl font-black text-primary">42</span>
+<span class="text-[10px] text-on-surface-variant block">满载率 84%</span>
+</div>
+</div>
+<!-- Badminton A -->
+<div class="row-span-2 bg-surface-container-high rounded-2xl p-3 relative flex flex-col justify-between">
+<div class="absolute inset-0 opacity-10">
+<div class="w-32 h-32 bg-secondary-fixed rounded-full blur-2xl top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute"></div>
+</div>
+<span class="text-xs font-black font-headline relative">羽毛球 A</span>
+<div class="relative">
+<span class="text-xl font-black text-on-background">18</span>
+<span class="text-[10px] text-on-surface-variant block">空闲 2 场地</span>
+</div>
+</div>
+<!-- Basketball B -->
+<div class="bg-surface-container-high rounded-2xl p-3 relative flex flex-col justify-between">
+<span class="text-xs font-black font-headline">篮球 B 区</span>
+<div>
+<span class="text-xl font-black text-on-background">26</span>
+<span class="text-[10px] text-on-surface-variant block">满载率 52%</span>
+</div>
+</div>
+<!-- Gym Area -->
+<div class="col-span-2 bg-primary-container rounded-2xl p-4 flex justify-between items-center relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-1 bg-primary"></div>
+<div>
+<span class="text-xs font-black font-headline block">器械训练区</span>
+<span class="text-xl font-black text-on-primary-container">34</span>
+</div>
+<div class="flex gap-1">
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+<div class="w-1.5 h-10 bg-primary rounded-full"></div>
+<div class="w-1.5 h-4 bg-primary/20 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Legend / Status -->
+<div class="flex justify-around text-[10px] font-bold text-on-surface-variant bg-surface-container-lowest/50 backdrop-blur-md rounded-full py-2">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span> 极度拥挤
+                    </div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span> 舒适
+                    </div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span> 空闲
+                    </div>
+</div>
+</div>
+</section>
+<!-- Quick Stats Cards (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col justify-between min-h-[140px] relative overflow-hidden">
+<span class="material-symbols-outlined text-primary text-3xl">emoji_events</span>
+<div>
+<p class="text-xs font-bold text-on-surface-variant">我的段位</p>
+<p class="text-xl font-black font-headline">黄金八爪鱼</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col justify-between min-h-[140px] relative overflow-hidden">
+<span class="material-symbols-outlined text-tertiary text-3xl">local_fire_department</span>
+<div>
+<p class="text-xs font-bold text-on-surface-variant">今日消耗</p>
+<p class="text-xl font-black font-headline">842 kcal</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">fitness_center</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating My Booking Widget -->
+<div class="fixed bottom-28 left-4 right-4 z-40">
+<div class="bg-on-background text-white rounded-3xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.2)] flex items-center justify-between border-l-4 border-primary">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div>
+<h4 class="text-xs font-bold text-outline-variant uppercase tracking-widest">下场比赛</h4>
+<p class="text-lg font-black font-headline">Next Match in 45:12</p>
+</div>
+</div>
+<button class="bg-primary hover:bg-primary-fixed-dim transition-colors text-white px-4 py-2 rounded-xl text-sm font-bold">
+                详情
+            </button>
+</div>
+</div>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-t-[24px] shadow-[0_-12px_32px_rgba(37,47,61,0.06)]">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-100 rounded-[16px] px-5 py-2 scale-105 transition-transform duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">首页</span>
+</a>
+<!-- Coach -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">sports</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">教练</span>
+</a>
+<!-- Partner -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">球友</span>
+</a>
+<!-- Moments -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">diversity_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">动态</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">card_membership</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">我的</span>
+</a>
+</nav>
+<!-- Background Decoration -->
+<div class="fixed inset-0 -z-10 pointer-events-none">
+<div class="absolute top-1/4 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 -left-20 w-80 h-80 bg-surface-container-highest/50 rounded-full blur-[100px]"></div>
+</div>
+</body></html>

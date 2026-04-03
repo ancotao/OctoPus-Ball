@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OctoPus Ball - 教练详情</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        background-color: #f4f6ff;
+      }
+      .lexend {
+        font-family: 'Lexend', sans-serif;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="text-on-background antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400">sports_tennis</span>
+<h1 class="font-['Lexend'] font-bold tracking-tight text-on-background text-xl font-black text-slate-800 dark:text-slate-100">OctoPus Ball</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 hover:opacity-80 transition-opacity cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-slate-500 hover:opacity-80 transition-opacity cursor-pointer">share</span>
+</div>
+</header>
+<main class="pt-20 px-4 max-w-2xl mx-auto space-y-6">
+<!-- Coach Intro Section -->
+<section class="space-y-4">
+<div class="relative rounded-3xl overflow-hidden aspect-[16/9] bg-surface-container-highest group">
+<img alt="Coach leading a tennis session" class="w-full h-full object-cover" data-alt="professional tennis coach in action on a bright blue court with cinematic sunlight and shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2KxJLIlmVIZpBCcw9TUqmhcW5-x095rFJsX7K43hHe6YqpaWN0EBvknyJSM0YNN2CRV2k1PHkDBRPvbenv0zLNarVSD3gdTugOSJD30vOnSXPJ2eccOTM_w-HgxWGP9yc098dDNkeGBnMa0Vxmu4K-IzQhah-58zvmF4jWl0Xh8oOHIVZaluyUaigdXJs_8W_i78cTPx39xartSkiAbWMS074AIiw_8nA7AsYIghmLb2mK7uXLA3vsVVy50laNbH8xk73kbdHG_E"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent flex flex-col justify-end p-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary text-on-primary text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">LIVE CLASS</span>
+<span class="flex items-center gap-1 text-white text-xs font-medium"><span class="material-symbols-outlined text-[14px]">visibility</span> 1.2k</span>
+</div>
+<h2 class="text-white font-headline text-2xl font-extrabold">张宇诚 (Coach Alex)</h2>
+<p class="text-on-secondary/80 text-sm font-medium">网球专业教学 · 国家二级运动员</p>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">执教经验</p>
+<p class="text-on-surface font-headline font-bold">8年+</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">学员好评</p>
+<p class="text-on-surface font-headline font-bold">99%</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-3xl space-y-3">
+<h3 class="text-on-background font-headline font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                    个人简介
+                </h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">
+                    前省队成员，专注于业余选手及青少年进阶培训。擅长正手暴力抽球与现代步法教学。通过“OctoPus系统”快速建立稳定的击球节奏。
+                </p>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[10px] font-bold text-on-surface-variant">ITF L1 认证</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[10px] font-bold text-on-surface-variant">青少年特教</span>
+<span class="px-3 py-1 bg-surface-container-highest rounded-full text-[10px] font-bold text-on-surface-variant">体能修复</span>
+</div>
+</div>
+</section>
+<!-- Calendar Booking Module -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-on-background font-headline font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+                    预约课程
+                </h3>
+<div class="flex gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[10px] font-bold text-on-surface-variant">可选时段</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0_12px_32px_rgba(37,47,61,0.06)]">
+<!-- Days Selector -->
+<div class="flex justify-between mb-8 overflow-x-auto no-scrollbar pb-2 gap-4">
+<div class="flex flex-col items-center gap-2 min-w-[50px] p-3 bg-primary rounded-2xl text-on-primary">
+<span class="text-[10px] font-bold opacity-80">周一</span>
+<span class="font-headline font-bold text-lg">12</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[50px] p-3 bg-surface-container rounded-2xl text-on-surface-variant">
+<span class="text-[10px] font-bold opacity-60">周二</span>
+<span class="font-headline font-bold text-lg">13</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[50px] p-3 bg-surface-container rounded-2xl text-on-surface-variant">
+<span class="text-[10px] font-bold opacity-60">周三</span>
+<span class="font-headline font-bold text-lg">14</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[50px] p-3 bg-surface-container rounded-2xl text-on-surface-variant">
+<span class="text-[10px] font-bold opacity-60">周四</span>
+<span class="font-headline font-bold text-lg">15</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[50px] p-3 bg-surface-container rounded-2xl text-on-surface-variant">
+<span class="text-[10px] font-bold opacity-60">周五</span>
+<span class="font-headline font-bold text-lg">16</span>
+</div>
+</div>
+<!-- Time Grid -->
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-on-surface-variant w-10">09:00</span>
+<div class="flex-1 h-[1px] bg-surface-container-high"></div>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-xs font-bold text-on-surface-variant w-10 pt-1">10:00</span>
+<div class="flex-1 grid grid-cols-1 gap-2">
+<div class="bg-primary-container border-l-4 border-primary p-3 rounded-xl flex justify-between items-center">
+<div>
+<p class="text-on-primary-container font-bold text-xs">进阶拉力课</p>
+<p class="text-on-primary-container/70 text-[10px]">10:00 - 11:30 · 南山球场</p>
+</div>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold">可约</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-bold text-on-surface-variant w-10">11:00</span>
+<div class="flex-1 h-[1px] bg-surface-container-high"></div>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-xs font-bold text-on-surface-variant w-10 pt-1">14:00</span>
+<div class="flex-1 grid grid-cols-1 gap-2">
+<div class="bg-surface-container-high p-3 rounded-xl opacity-60">
+<p class="text-on-surface-variant font-bold text-xs line-through">私人教学 (已占满)</p>
+</div>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="text-xs font-bold text-on-surface-variant w-10 pt-1">16:00</span>
+<div class="flex-1 grid grid-cols-1 gap-2">
+<div class="bg-primary-container border-l-4 border-primary p-3 rounded-xl flex justify-between items-center">
+<div>
+<p class="text-on-primary-container font-bold text-xs">发球专项训练</p>
+<p class="text-on-primary-container/70 text-[10px]">16:00 - 17:30 · 福田球场</p>
+</div>
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full text-[10px] font-bold">可约</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Module -->
+<section class="space-y-4">
+<div class="flex items-center justify-between px-2">
+<h3 class="text-on-background font-headline font-bold">学员评价 (128)</h3>
+<span class="text-primary text-xs font-bold">查看全部</span>
+</div>
+<div class="space-y-4">
+<!-- Review Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-3xl space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+<img alt="Student avatar" data-alt="portrait of a young smiling woman with athletic headband and outdoor tennis court background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEv247XweXHSl27i-VWT0EFnlW8Pl5OLkpRJsl0-eGEBm-XVEVn2IXGwCEf1V7U0sIPaEjN3Yamc-gya4gz_Mkm-ywho4CR6URHkd_mSHcpAvtXeKZOTvky4sBwiTDxKjmWyPQWvq-flOpbcWVTJyDIpXAiPzmkpIHx7xs5RYoDWsryYmPnUU-uoS6Ggs0DIY7Mjof7caLZp0BmXTC3KaR9Wuf4AvifMqZP98D73iEFCZN4b7RVAglmE0kvXC27oNssyohLh6pR0w"/>
+</div>
+<div>
+<h4 class="text-sm font-bold">林小可</h4>
+<div class="flex text-amber-400 text-[12px]">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">2天前</span>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                        张教练非常有耐心！之前我的反手动作一直不对，他一眼就看出了步法的问题，这节课后感觉发力顺畅多了。
+                    </p>
+<div class="flex gap-2">
+<img alt="Training photo" class="w-20 h-20 object-cover rounded-xl" data-alt="close up of tennis racket hitting a ball on a clay court with motion blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwjTtYvfCIgWeXQZcYKxcTwY7LuzpiuV08VYOlHHSsB1ETQaDhs_IcbK2yYCwE9p25L1Qz_x5iYi9mGDc4uzSkEbIkpJ_0p_iP_U7mykGPz7NBzhUlqtmZmuLtThi4-ZAKEv2A6vTADmzLVwA7RRCYNP2MKhBXN_F2Cl-XZtz-9dixuZ0h5-vvlcFReqCxOAEIooURlcWWnHor2SPRu_FSnUH2yyQRUEvpKtLK_Ei6QPs-dhnctutqRzQaqp5i_SroC9Y4N1Si5D4"/>
+</div>
+</div>
+<!-- Review Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-3xl space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden">
+<img alt="Student avatar" data-alt="handsome young man with athletic wear looking confident in a gym setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY5QmwzXYGoz529-wnzyjiqpLrwbvSTymtyIajcyRReEsWOs-zt6OPlZ1mZx1J62Fq2Ls4DQCiyTUQd44gzPyioAZdB8hVWIa63B6eSSF_VGWOQ5mD9ycHyttGjiCR2c6PLN8rwKWn6adBFa3KcsWLNqEZabhchmzEtdpDfCbV_weviOVm1tb9pUdRHJOc6gahRycEShdrR1Nm7dEXUAN0JhrQllcas2o9E6lJRXSX-Ijt1sBk3wBnEfCBArR1CncMgc-4ACvp8hY"/>
+</div>
+<div>
+<h4 class="text-sm font-bold">周明豪</h4>
+<div class="flex text-amber-400 text-[12px]">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">上周</span>
+</div>
+<p class="text-sm text-on-surface leading-relaxed">
+                        非常有专业范儿，建议新手报他的课，基础打得很牢固。就是周末的时段太难抢了！
+                    </p>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Booking Bar -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[90%] max-w-lg z-50">
+<div class="bg-on-background p-4 rounded-3xl shadow-2xl flex items-center justify-between">
+<div>
+<p class="text-white/60 text-[10px] font-bold uppercase tracking-widest">单次课程</p>
+<p class="text-primary-container font-headline font-black text-xl">¥320 <span class="text-white/40 text-xs font-normal">/ 1.5h</span></p>
+</div>
+<button class="bg-primary hover:scale-105 active:scale-95 transition-all text-on-primary px-8 py-3 rounded-2xl font-headline font-bold text-sm">
+                立即预约
+            </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-12px_32px_rgba(37,47,61,0.06)] rounded-t-[24px]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold mt-1">首页</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-100 rounded-[16px] px-5 py-2 duration-300 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_tennis</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold mt-1">教练</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">group</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold mt-1">搭子</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold mt-1">动态</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold mt-1">会员</span>
+</div>
+</nav>
+</body></html>

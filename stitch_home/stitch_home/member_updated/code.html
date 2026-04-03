@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400" data-icon="sports_tennis">sports_tennis</span>
+<span class="font-['Lexend'] font-bold tracking-tight text-on-background text-xl font-black text-slate-800 dark:text-slate-100">OctoPus Ball</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-6 max-w-2xl mx-auto space-y-8">
+<!-- Member Card Section: Kinetic Asymmetry -->
+<section class="relative">
+<div class="bg-primary rounded-[2rem] p-8 text-on-primary overflow-hidden relative shadow-2xl">
+<!-- Background Pattern -->
+<div class="absolute -right-10 -top-10 opacity-10">
+<span class="material-symbols-outlined text-[240px]" data-icon="sports_tennis">sports_tennis</span>
+</div>
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div class="flex gap-4 items-center">
+<div class="w-20 h-20 rounded-full border-2 border-primary-container p-1 overflow-hidden bg-surface-container-lowest">
+<img alt="Avatar" class="w-full h-full object-cover rounded-full" data-alt="close-up portrait of a determined young male athlete with short hair and sharp features against a blurred athletic field background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzQXXptpLsXJpPqokTGlhfw7Aacf648G8eH6RG_2YVu53SjH4XBbqd9Ak1fd6a8Lb2GxCQ83cndgCBAaZY5f0WfaFJQKyvH_NmiFQ91I9tQRy0PYTTbHKLGZPRzDNqK7fRR-na19qP-A5O7F4BPITYpflOOPz98dLsBD6-s2q1rKm6mGanc_OmUIw6f143golBv0SL-JkgCr4_yDM3nVFqPat_w66DzwHFwJVeRaoxgEfLbsLVLI7GjttQFvc2kf1jyFfpYDA-_us"/>
+</div>
+<div>
+<h2 class="text-2xl font-headline font-bold">李波波</h2>
+<div class="bg-primary-container/20 text-primary-container text-xs font-bold px-3 py-1 rounded-full inline-block mt-1">
+                                    年度会员卡
+                                </div>
+</div>
+</div>
+<div class="text-right">
+<p class="text-on-primary/60 text-[10px] font-bold uppercase tracking-widest mb-1">Venue Balance</p>
+<p class="text-3xl font-headline font-black">¥2,480</p>
+</div>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div class="space-y-1">
+<p class="text-on-primary/60 text-xs">会员编号: #OPB-8829-01</p>
+<p class="text-on-primary/60 text-xs">有效期至: 2024.12.31</p>
+</div>
+<div class="bg-white text-primary px-4 py-2 rounded-xl font-bold flex items-center gap-2 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-sm" data-icon="qr_code_2">qr_code_2</span>
+<span>出示会员码</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Dashboard: Bento Grid Layout -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex flex-col justify-between h-44">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="menu_book">menu_book</span>
+</div>
+<span class="text-xs text-on-surface-variant font-bold">累计学习</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline font-black text-on-background">128</span>
+<span class="text-sm font-bold text-on-surface-variant">小时</span>
+</div>
+<div class="mt-2 w-full h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[75%]"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-6 flex flex-col justify-between h-44">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="face_retouching_natural">face_retouching_natural</span>
+</div>
+<span class="text-xs text-on-surface-variant font-bold">运动打卡</span>
+</div>
+<div>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-headline font-black text-on-background">342</span>
+<span class="text-sm font-bold text-on-surface-variant">小时</span>
+</div>
+<p class="text-[10px] text-on-secondary-container mt-2 font-semibold">人脸识别记录统计</p>
+</div>
+</div>
+</section>
+<!-- Entry Buttons: Kinetic List -->
+<section class="space-y-3">
+<div class="bg-surface-container-low p-5 rounded-2xl flex items-center justify-between group active:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h3 class="font-bold text-on-background">教练控制台</h3>
+<p class="text-xs text-on-surface-variant">管理学员及排课计划</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl flex items-center justify-between group active:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary text-on-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<div>
+<h3 class="font-bold text-on-background">荣誉墙</h3>
+<p class="text-xs text-on-surface-variant">已获得 12 枚运动勋章</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl flex items-center justify-between group active:bg-surface-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+<div>
+<h3 class="font-bold text-on-background">我的预约</h3>
+<p class="text-xs text-on-surface-variant">下一次: 周三 18:00 网球场</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-t-[24px] shadow-[0_-12px_32px_rgba(37,47,61,0.06)]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">首页</span></div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><span class="material-symbols-outlined text-2xl" data-icon="sports">sports</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">教练</span></div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><span class="material-symbols-outlined text-2xl" data-icon="groups">groups</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">搭子</span></div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"><span class="material-symbols-outlined text-2xl" data-icon="diversity_2">diversity_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">动态</span></div>
+<!-- Active Tab: Profile -->
+<div class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-100 rounded-[16px] px-5 py-2 scale-105 duration-300 ease-out"><span class="material-symbols-outlined text-2xl" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">会员</span></div>
+</nav>
+</body></html>

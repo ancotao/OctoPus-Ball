@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .lexend { font-family: 'Lexend', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400" data-icon="sports_tennis">sports_tennis</span>
+<h1 class="font-['Lexend'] font-black tracking-tight text-xl text-slate-800 dark:text-slate-100">OctoPus Ball</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 hover:opacity-80 transition-opacity cursor-pointer" data-icon="notifications">notifications</span>
+</div>
+</header>
+<div class="fixed top-[64px] left-0 w-full h-[1px] bg-slate-200/20 dark:bg-slate-800/20 z-50"></div>
+<main class="pt-24 px-6 max-w-2xl mx-auto">
+<!-- Action Header Section -->
+<section class="mb-10">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-headline text-4xl font-extrabold text-on-background tracking-tighter mb-1">搭子广场</h2>
+<p class="text-on-surface-variant font-medium">寻找你的运动灵魂伴侣</p>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_circle">add_circle</span>
+                    发布需求
+                </button>
+</div>
+<!-- Kinetic Quick Filters -->
+<div class="flex gap-3 overflow-x-auto pb-4 no-scrollbar">
+<span class="bg-primary-container text-on-primary-container px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap">全部</span>
+<span class="bg-surface-container-highest/50 text-on-surface px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap">网球</span>
+<span class="bg-surface-container-highest/50 text-on-surface px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap">羽毛球</span>
+<span class="bg-surface-container-highest/50 text-on-surface px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap">篮球</span>
+<span class="bg-surface-container-highest/50 text-on-surface px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap">足球</span>
+</div>
+</section>
+<!-- Partner Feed - Bento/Asymmetric Style -->
+<section class="grid grid-cols-1 gap-6">
+<!-- Request Card 1 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0_12_32px_rgba(37,47,61,0.06)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500"></div>
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="flex gap-4">
+<div class="relative">
+<img alt="Portrait of a professional young man in athletic wear" class="w-14 h-14 rounded-2xl object-cover border-2 border-primary-container" data-alt="Portrait of a athletic young man with short dark hair smiling, wearing a professional green tennis polo shirt, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5dR_zEJPLJ2t1VYrY3R5PxSIhqzWZEWLCpSBTv4XAjG2iEB_88iCSVcu_0lXbyNiaGg2SXJ4P3Aihsgk29OIdh7GACcuJU5R0bP3vmLJTU7HV64ExA94mNwmUeBLPedjYa3XnTHy8B08O-S-tLRJZwIcGVDCg2zCFumWAwDHXOSPYy49Y_cJRcmdDMhlbnIBfQC02PZMDSm-CW_eBhfVfBF0HWoRd9f1N-RTe8ICYSiSs81MKjvGTAWYAcSUGwBONxQdm1AkGBnI"/>
+<div class="absolute -bottom-1 -right-1 bg-primary w-5 h-5 rounded-full flex items-center justify-center border-2 border-surface-container-lowest">
+<span class="material-symbols-outlined text-[12px] text-white" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-lg text-on-background">林深时见鹿</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Sporty Pro</span>
+<span class="flex items-center text-primary text-[11px] font-black uppercase">钻石等级</span>
+</div>
+</div>
+</div>
+<span class="text-on-surface-variant text-xs font-semibold">15分钟前</span>
+</div>
+<p class="text-on-surface font-medium leading-relaxed mb-6 relative z-10">
+                    坐标：静安体育中心。想找个网球教练搭子，本人钻石等级，稳定底线对拉，主要想练练网前。时间这周六下午。🎾
+                </p>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-primary text-on-primary py-3 rounded-2xl font-black text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                        匹配加入
+                        <span class="material-symbols-outlined text-[18px]" data-icon="bolt">bolt</span>
+</button>
+<button class="bg-surface-container-highest text-on-surface p-3 rounded-2xl hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</div>
+</div>
+<!-- Request Card 2 (Highlight Style) -->
+<div class="bg-primary-container p-6 rounded-3xl relative overflow-hidden group">
+<div class="absolute -bottom-10 -right-10 opacity-10">
+<span class="material-symbols-outlined text-[200px]" data-icon="sports_basketball">sports_basketball</span>
+</div>
+<div class="flex items-start justify-between mb-4 relative z-10">
+<div class="flex gap-4">
+<img alt="Active young woman in sports headband" class="w-14 h-14 rounded-2xl object-cover" data-alt="Close-up of a energetic young woman with a white headband, glowing skin, wearing neon yellow workout top, bright outdoor lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDekx9xMGH_oMyfEhmPopmRmqB_UFUSFfNWz4c5c2hD_oMlXDA4KZYKBVIs9uxhVHRmMw_2vrWCr3miwldTgl39nlsGcgYycX10w3gqnChW1U3OL4xp1HpZfPjCwgLkoPW0dBEjDnYwKXPNXYZBVBJkoZNhm_NsJWJj2UfWGF8S9AHOmA7vjdLNj72B106Sf-BiErPEBtdr1c0F1phLqn2dqGMxA8IdZmauMz0NmE9YLVVLVoSBiAvmxuvMxzbdMA6mPDCIMFdgNCU"/>
+<div>
+<h3 class="font-bold text-lg text-on-primary-container">阿宁不熬夜</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-white/40 text-on-primary-container text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Active Star</span>
+<span class="flex items-center text-primary-dim text-[11px] font-black uppercase">黄金等级</span>
+</div>
+</div>
+</div>
+<span class="text-on-primary-container/60 text-xs font-semibold">1小时前</span>
+</div>
+<p class="text-on-primary-container font-bold text-lg leading-snug mb-6 relative z-10">
+                    今天傍晚，有没有在徐汇滨江的朋友一起来场 3v3 篮球？缺一名靠谱后卫！🏀
+                </p>
+<div class="flex items-center gap-4 relative z-10">
+<button class="flex-1 bg-on-primary-container text-white py-3 rounded-2xl font-black text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+                        立即加入
+                    </button>
+<button class="bg-white/30 text-on-primary-container p-3 rounded-2xl backdrop-blur-md">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</div>
+<!-- Request Card 3 -->
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-[0_12_32px_rgba(37,47,61,0.06)] group">
+<div class="flex items-start justify-between mb-4">
+<div class="flex gap-4">
+<img alt="Smiling man in running gear" class="w-14 h-14 rounded-2xl object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="A man in his 30s with athletic build wearing a modern grey running t-shirt, background shows a blurred running track, morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcMK4fxV1FpEbQfVF7iIv4ypBT7DKnH4xx4SSPBm1EioGpWkBaACuF-F2Od4hdUtPwMTzOS10X35i5GkSPlX8S_RSYS-oSP6bBtr2vtSka4SEVlcMd-7zks9BI6kVchR9GLrZka62pZcf_KAGZsR8jpyUKqs8yi8Iiuww2T6Koni5Sn6EF6lw2Kr3z4oX7kKgIZN7YAUpzQmbHw4u6ef4Mbr4KEzVZxUd_QS4oBIJ0mdvN6TnXGIiyrOmPXvBp5zuwSFstp1zgvCQ"/>
+<div>
+<h3 class="font-bold text-lg text-on-background">杰克逊的球杆</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="bg-surface-container-high text-on-surface-variant text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Coach Level</span>
+<span class="flex items-center text-primary text-[11px] font-black uppercase">巅峰专家</span>
+</div>
+</div>
+</div>
+<span class="text-on-surface-variant text-xs font-semibold">2小时前</span>
+</div>
+<p class="text-on-surface font-medium leading-relaxed mb-4">
+                    羽毛球混双招募，我和我队友都是长期训练的高手。寻找一对同样等级的朋友来场切磋。场地已定，费用AA。🏸
+                </p>
+<div class="flex items-center gap-2 mb-6">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 border-2 border-surface-container-lowest flex items-center justify-center text-[10px] font-bold">+3</div>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="User avatar small thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASDbQuVsupS5XnZTQhTd8vmIZnHG0Ah7zrX3zDeNMOL4j6kUbNMONv07nVEDW4RqlfJBSHI53N72Nx1TnqmbW3WQ3aROqdgaRq1W9dGchu30Bd4uO0yEzgQJ9NLxnegkG88lWS10bDV_essNduPUWjoD5Or3C5xI1hXwNNcIogMundCj7Hn5HF-wsBJole0kk4KZCtZOokq9QhMw7GcHcZlwPHPgG1LLlc0Y6nm96gxd4jBgpb4j04aknQl9YB_G-YBec6p3LD7UY"/>
+<img class="w-8 h-8 rounded-full border-2 border-surface-container-lowest" data-alt="User avatar small thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrrcESSq9ENu5gzS0x2YBhNuKK49s7lGk1CtQZazsZ-LMGTMgWIug8njZ9tKXGwVCmI14baZQ88P8cudKMXM-K635IiMCfSGT55jnljb-qxMuZHlMHUbWLnnYoeyynycSV2LeR01JWDYxGF-ylkuqAvBq5-2XYvhVQXwWeoFW1KlCWKyynXd0mamHvr68OQYpB9Wg3XG4mgtCd6SaqNQI2-WMKYS3znED59xkAYgyqi1BBszHWoc03ovdOkEWcCFWPx63XBG90ZPQ"/>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant ml-2 uppercase tracking-widest">已有 5 人响应</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex-1 bg-primary text-on-primary py-3 rounded-2xl font-black text-sm flex items-center justify-center gap-2">
+                        匹配加入
+                        <span class="material-symbols-outlined text-[18px]" data-icon="group_add">group_add</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_-12px_32px_rgba(37,47,61,0.06)] rounded-t-[24px]">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-[16px]">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">首页</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-[16px]">
+<span class="material-symbols-outlined mb-1" data-icon="sports">sports</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">教练</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-100 rounded-[16px] px-5 py-2 scale-105 duration-300 ease-out">
+<span class="material-symbols-outlined mb-1" data-icon="groups">groups</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">搭子</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-[16px]">
+<span class="material-symbols-outlined mb-1" data-icon="diversity_2">diversity_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">动态</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded-[16px]">
+<span class="material-symbols-outlined mb-1" data-icon="card_membership">card_membership</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">会员</span>
+</div>
+</nav>
+</body></html>

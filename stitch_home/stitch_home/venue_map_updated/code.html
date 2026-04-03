@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OctoPus Ball - 场馆互动地图</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Plus+Jakarta_Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#c9ffdf",
+              "tertiary-fixed-dim": "#00cded",
+              "on-surface-variant": "#525c6c",
+              "on-background": "#252f3d",
+              "surface-variant": "#cfdef7",
+              "surface-container": "#dce9ff",
+              "surface-container-low": "#eaf1ff",
+              "on-secondary-container": "#005e3e",
+              "outline-variant": "#a3aec0",
+              "error": "#b31b25",
+              "secondary-fixed": "#73fbbc",
+              "secondary-dim": "#005c3c",
+              "inverse-primary": "#6dfe9c",
+              "tertiary-fixed": "#00dcfe",
+              "inverse-on-surface": "#939daf",
+              "secondary-fixed-dim": "#64ecaf",
+              "tertiary": "#006575",
+              "inverse-surface": "#050f1c",
+              "surface-container-highest": "#cfdef7",
+              "primary-container": "#6dfe9c",
+              "primary-dim": "#005c2c",
+              "surface-dim": "#c5d5f0",
+              "secondary-container": "#73fbbc",
+              "on-primary-fixed-variant": "#006a34",
+              "on-primary": "#cdffd4",
+              "on-tertiary-fixed": "#00333d",
+              "on-primary-container": "#005f2e",
+              "tertiary-container": "#00dcfe",
+              "on-secondary-fixed": "#00492f",
+              "on-error": "#ffefee",
+              "surface-container-high": "#d5e3fb",
+              "on-tertiary": "#ddf7ff",
+              "error-container": "#fb5151",
+              "background": "#f4f6ff",
+              "error-dim": "#9f0519",
+              "on-tertiary-container": "#004956",
+              "surface": "#f4f6ff",
+              "on-primary-fixed": "#004a22",
+              "primary": "#006a34",
+              "primary-fixed-dim": "#5def8f",
+              "on-error-container": "#570008",
+              "on-surface": "#252f3d",
+              "outline": "#6d7788",
+              "on-secondary-fixed-variant": "#006946",
+              "tertiary-dim": "#005867",
+              "surface-bright": "#f4f6ff",
+              "secondary": "#006946",
+              "surface-tint": "#006a34",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#005361",
+              "primary-fixed": "#6dfe9c"
+            },
+            fontFamily: {
+              "headline": ["Lexend"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-perspective {
+            perspective: 1200px;
+        }
+        .map-surface {
+            transform: rotateX(20deg) rotateZ(-10deg);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 py-4 bg-[#f4f6ff] dark:bg-slate-900">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-2xl" style="font-variation-settings: 'FILL' 1;">sports_tennis</span>
+<h1 class="text-xl font-black text-slate-800 dark:text-slate-100 font-headline tracking-tight">OctoPus Ball</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</div>
+</header>
+<!-- Main Map Canvas -->
+<main class="relative h-screen w-full overflow-hidden bg-surface-container-low pt-16">
+<div class="absolute inset-0 map-perspective flex items-center justify-center">
+<!-- Simulated 3D Sports Park Map -->
+<div class="relative w-[120%] h-[120%] map-surface transition-transform duration-700 ease-out">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply grayscale-[20%]" data-alt="stylized 3D architectural rendering of a modern sports park with tennis courts, basketball courts, and lush landscaping seen from an isometric high angle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmfypVI0T91JxBJhVAMXUsftlOClqPPZsR54K_3bJT0pZ1PBOgZ1GjwDUYvknm9esRO4cw77HWR8hAYctGeltR3v6DFlkJDdkFZsmhU3HzFm_nLcvX3Z-Z1JzcFHojku2KVSWl7LcM7vyx3gkBX9S170DagIYWScyoV5KnDCTEs2m6xWAeWARZ253Q4QwwSoITnYlZECHNca-d6D2q4LRLcTDdr2Lob0Jin7B0SOGiJDpkVrRTC97fJPaUcW4Mqy_Tuga0qsJCX3Q"/>
+<!-- Interaction Zones -->
+<!-- Tennis Zone -->
+<div class="absolute top-[20%] left-[30%] group">
+<div class="relative flex flex-col items-center">
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-lg border-2 border-transparent group-hover:border-primary transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary text-3xl">sports_tennis</span>
+</div>
+<div class="mt-2 bg-primary text-on-primary px-3 py-1 rounded-full text-xs font-bold">网球区</div>
+</div>
+</div>
+<!-- Basketball Zone (Active) -->
+<div class="absolute top-[45%] left-[55%] group">
+<div class="relative flex flex-col items-center">
+<div class="bg-primary p-4 rounded-2xl shadow-[0_0_40px_rgba(0,106,52,0.4)] scale-110 border-4 border-primary-container animate-pulse cursor-pointer">
+<span class="material-symbols-outlined text-on-primary text-4xl" style="font-variation-settings: 'FILL' 1;">sports_basketball</span>
+</div>
+<div class="mt-2 bg-on-background text-surface px-4 py-1.5 rounded-full text-sm font-black flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                            篮球竞技区
+                        </div>
+<!-- UI Indicator -->
+<div class="absolute -top-12 flex flex-col items-center opacity-100 transition-opacity">
+<div class="bg-surface-container-lowest px-4 py-2 rounded-xl shadow-xl text-[10px] font-bold text-primary flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                                5 位教练在岗
+                            </div>
+<div class="w-0.5 h-4 bg-primary"></div>
+</div>
+</div>
+</div>
+<!-- Golf Zone -->
+<div class="absolute top-[30%] left-[75%] group">
+<div class="relative flex flex-col items-center">
+<div class="bg-surface-container-lowest p-3 rounded-xl shadow-lg opacity-60 hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-secondary text-3xl">golf_course</span>
+</div>
+<div class="mt-2 bg-secondary text-on-secondary px-3 py-1 rounded-full text-xs font-bold">高尔夫练习场</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Map Controls -->
+<div class="absolute right-6 top-24 flex flex-col gap-3">
+<button class="glass-panel w-12 h-12 rounded-xl flex items-center justify-center text-on-background shadow-sm hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">layers</span>
+</button>
+<button class="glass-panel w-12 h-12 rounded-xl flex items-center justify-center text-on-background shadow-sm hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">my_location</span>
+</button>
+<div class="h-[1px] bg-outline-variant/20 my-1"></div>
+<button class="glass-panel w-12 h-12 rounded-xl flex items-center justify-center text-on-background shadow-sm hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="glass-panel w-12 h-12 rounded-xl flex items-center justify-center text-on-background shadow-sm hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<!-- Coach Drawer (Bottom Sheet) -->
+<div class="absolute bottom-0 left-0 w-full z-40">
+<div class="bg-surface-container-lowest rounded-t-[40px] shadow-[0_-20px_50px_rgba(0,0,0,0.1)] pt-2 pb-24 px-6 md:px-10 lg:max-w-5xl lg:mx-auto">
+<!-- Handle Bar -->
+<div class="flex justify-center mb-6">
+<div class="w-12 h-1.5 bg-outline-variant/30 rounded-full"></div>
+</div>
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-black font-headline text-on-background flex items-center gap-2">
+<span class="text-primary material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+                            正在岗位的教练
+                        </h2>
+<p class="text-on-surface-variant text-sm mt-1 font-medium">篮球竞技区 • AI 识别在线中</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="text-xs font-bold text-on-surface">实时监控</span>
+</div>
+</div>
+<!-- Coach Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-auto pb-4">
+<!-- Coach Card 1 -->
+<div class="bg-surface rounded-[24px] p-5 flex flex-col gap-4 border border-transparent hover:border-primary-container transition-all group">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 shrink-0">
+<img class="w-full h-full object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="portrait of a young athletic coach with a friendly smile, outdoor lighting, sports apparel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiu6wvU_xIsNdYpV8dmtcFavutDYyDWOgqU0qUmPtI9sxNUs4of2_5pJwyMmea2ym_RHCi9V4zuuNjiix0036U8Ehhz1EBNUZZq5aMX0f0xnYWikrk2lZfrwGHshhKbNtdIdl1xEjkzVn-a9U0J-_3_QYjYZGUNhmf-B8w_0kPh4w-S0wkTUbIw0JmKAGNjM7BrGqyDDt7xEEqhEm8bRM8Qf7KpbefPtKZdMmJ48oD3Sq_5zkVQkMT_J9oOmNSY8-MbQInHYVMO9A"/>
+<div class="absolute -bottom-1 -right-1 bg-primary border-2 border-white w-5 h-5 rounded-full flex items-center justify-center">
+<span class="text-[10px] text-on-primary font-bold">A</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-black text-lg text-on-background">阿强 Coach</h3>
+<span class="text-xs font-bold text-primary px-2 py-0.5 bg-primary-container rounded-full">Pro</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-sm text-yellow-500" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.9 (120+ 评价)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded-md">投篮姿势修正</span>
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded-md">实战防守</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+                            立即预约 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Coach Card 2 -->
+<div class="bg-surface rounded-[24px] p-5 flex flex-col gap-4 border border-transparent hover:border-primary-container transition-all group">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 shrink-0">
+<img class="w-full h-full object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="focused female basketball coach looking directly at camera, soft sunlight, professional athletic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVZyBWd51WfOxcmznK0GFuCeJeJ-AWsrZOT9xHChz9Ckj_AL5uoBDfIYf4tVCc_QCNgTUiiRQIJ3pwXfu67WAmmcns_SwQl-BYr9UTgEiYsUknG7X7dGvPvqujyrSirTnIbeQR507Cec7qyv2lK_4Oq1XkVYaqQfYWjKqwMeZlPR-cyhrTRCw7N4waKBnquqpAujuGoZgQEIE61tfCI32wbwOBzS4Tzz13YpSjuaP0zvvC6y_H9415LrnDH4XeJ384DW_2S86C16Q"/>
+<div class="absolute -bottom-1 -right-1 bg-primary border-2 border-white w-5 h-5 rounded-full flex items-center justify-center">
+<span class="text-[10px] text-on-primary font-bold">B</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-black text-lg text-on-background">琳达 Coach</h3>
+<span class="text-xs font-bold text-secondary px-2 py-0.5 bg-secondary-container rounded-full">高级</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-sm text-yellow-500" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">4.8 (85+ 评价)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded-md">体能训练</span>
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded-md">青少年启蒙</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+                            立即预约 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Coach Card 3 -->
+<div class="bg-surface rounded-[24px] p-5 flex flex-col gap-4 border border-transparent hover:border-primary-container transition-all group">
+<div class="flex items-center gap-4">
+<div class="relative w-16 h-16 shrink-0">
+<img class="w-full h-full object-cover rounded-2xl grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="energetic male coach in black basketball jersey holding a ball, high contrast lighting, urban sports vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAReGYjwqiO62hnCVpUaE3HNAd5OMYLjle9-guKi4Qqc2Z8TpwneIFfmnwE2i1y-ygRhS6jQ2EKvICXyOoVcVbu1fA4bCRujUvqTFcSpYy7ot_z1zbHblg8VXdU5NPbwOzpa-oLT0AaMeomFRL32pqiqMYt9ARgGb3XYT8wEI0DMn5zg1vZ2LZEUVmhso9Vzc2mFZjLkcLT_fgfsJKFwg-TzwBUEvGvf9R5F3M6_q1W6IIzA49zBkqHu0yt8ihb9zS9vDz61_1jgzA"/>
+<div class="absolute -bottom-1 -right-1 bg-primary border-2 border-white w-5 h-5 rounded-full flex items-center justify-center">
+<span class="text-[10px] text-on-primary font-bold">C</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-black text-lg text-on-background">杰瑞 Coach</h3>
+<span class="text-xs font-bold text-primary px-2 py-0.5 bg-primary-container rounded-full">Pro</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-sm text-yellow-500" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold">5.0 (200+ 评价)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded-md">控球技术</span>
+<span class="text-[10px] font-bold px-2 py-1 bg-surface-container-high rounded-md">一对一实战</span>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-black text-sm flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+                            立即预约 <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-t-[24px] shadow-[0_-12px_32px_rgba(37,47,61,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-100 rounded-[16px] px-5 py-2 scale-105 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">sports_tennis</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">教练</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">group</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">搭子</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">diversity_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">动态</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">workspace_premium</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-semibold">会员</span>
+</a>
+</nav>
+</body></html>
