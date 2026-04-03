@@ -1,0 +1,95 @@
+import type { VenueZone } from '../types';
+import { mockCoaches } from './mock-coaches';
+
+function coachSummary(id: string) {
+  const c = mockCoaches.find((coach) => coach.id === id);
+  if (!c) throw new Error(`Coach ${id} not found`);
+  return { id: c.id, name: c.name, avatar: c.avatar, badge: c.badge, rating: c.rating };
+}
+
+export const mockVenueZones: VenueZone[] = [
+  {
+    id: 'zone-tennis',
+    name: '网球区',
+    sport: '网球',
+    capacity: 24,
+    currentCount: 8,
+    pricePerHour: 80,
+    peakPricePerHour: 120,
+    status: 'moderate',
+    coaches: [coachSummary('coach-001'), coachSummary('coach-002')],
+    position: { x: 5, y: 5, width: 30, height: 25 },
+  },
+  {
+    id: 'zone-badminton',
+    name: '羽毛球区',
+    sport: '羽毛球',
+    capacity: 32,
+    currentCount: 22,
+    pricePerHour: 60,
+    peakPricePerHour: 90,
+    status: 'busy',
+    coaches: [coachSummary('coach-003'), coachSummary('coach-004')],
+    position: { x: 38, y: 5, width: 28, height: 25 },
+  },
+  {
+    id: 'zone-basketball',
+    name: '篮球区',
+    sport: '篮球',
+    capacity: 30,
+    currentCount: 12,
+    pricePerHour: 70,
+    peakPricePerHour: 100,
+    status: 'moderate',
+    coaches: [coachSummary('coach-005'), coachSummary('coach-006')],
+    position: { x: 69, y: 5, width: 26, height: 25 },
+  },
+  {
+    id: 'zone-pingpong',
+    name: '乒乓球区',
+    sport: '乒乓球',
+    capacity: 20,
+    currentCount: 5,
+    pricePerHour: 40,
+    peakPricePerHour: 60,
+    status: 'free',
+    coaches: [coachSummary('coach-007'), coachSummary('coach-008')],
+    position: { x: 5, y: 35, width: 22, height: 25 },
+  },
+  {
+    id: 'zone-golf',
+    name: '高尔夫区',
+    sport: '高尔夫',
+    capacity: 12,
+    currentCount: 6,
+    pricePerHour: 150,
+    peakPricePerHour: 220,
+    status: 'moderate',
+    coaches: [coachSummary('coach-009'), coachSummary('coach-010')],
+    position: { x: 30, y: 35, width: 20, height: 25 },
+  },
+  {
+    id: 'zone-pickleball',
+    name: '匹克球区',
+    sport: '匹克球',
+    capacity: 16,
+    currentCount: 3,
+    pricePerHour: 50,
+    peakPricePerHour: 80,
+    status: 'free',
+    coaches: [coachSummary('coach-011'), coachSummary('coach-012')],
+    position: { x: 53, y: 35, width: 20, height: 25 },
+  },
+  {
+    id: 'zone-billiards',
+    name: '台球区',
+    sport: '台球',
+    capacity: 18,
+    currentCount: 10,
+    pricePerHour: 45,
+    peakPricePerHour: 70,
+    status: 'moderate',
+    coaches: [coachSummary('coach-013'), coachSummary('coach-014')],
+    position: { x: 76, y: 35, width: 19, height: 25 },
+  },
+];
