@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Search, Star, ArrowRight, Filter, X } from 'lucide-react';
-import { Coach, PageId } from '../types';
+import { Coach, COACH_BADGE_LABELS } from '../types';
 
 interface CoachPageProps {
   coaches: Coach[];
@@ -16,7 +16,8 @@ export const CoachPage = ({ coaches, onSelect }: CoachPageProps) => {
     return coaches.filter(coach => {
       const matchesSearch = coach.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                            coach.title.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesSport = selectedSport === '全部' || coach.tags.some(tag => tag.includes(selectedSport));
+      const matchesSport =
+        selectedSport === '全部' || coach.sports.some((s) => s === selectedSport);
       return matchesSearch && matchesSport;
     });
   }, [coaches, searchQuery, selectedSport]);
@@ -89,7 +90,7 @@ export const CoachPage = ({ coaches, onSelect }: CoachPageProps) => {
                 <div className="absolute top-3 left-3 px-2 py-1 bg-on-background/80 backdrop-blur-md rounded-xl flex items-center gap-1">
                   <Star size={10} className="text-yellow-400" fill="currentColor" />
                   <span className="text-[10px] font-black text-white uppercase tracking-tighter">
-                    {coach.badge === 'king' ? '章鱼王' : coach.badge === 'master' ? '宗师' : '精英'}
+                    {COACH_BADGE_LABELS[coach.badge]}
                   </span>
                 </div>
               </div>

@@ -34,7 +34,7 @@ export const MemberPage = ({ user, onNavigate }: MemberPageProps) => {
               <div>
                 <h2 className="text-2xl font-black font-headline">{user.name}</h2>
                 <div className="bg-white/20 backdrop-blur-md text-white text-[10px] font-black px-3 py-1 rounded-full inline-block mt-2 uppercase tracking-widest">
-                  {user.status}会员
+                  {user.cardType}会员
                 </div>
               </div>
             </div>

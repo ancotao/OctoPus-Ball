@@ -46,10 +46,20 @@ export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
             animate={{ opacity: 1, scale: 1 }}
             className="break-inside-avoid bg-white rounded-3xl overflow-hidden shadow-sm border border-outline/5 flex flex-col"
           >
-            {moment.type === 'checkin' && moment.image ? (
+            {(moment.type === 'levelup' || moment.type === 'achievement') ? (
+              <div className="p-6 kinetic-gradient text-white flex flex-col items-center justify-center text-center aspect-square">
+                <Trophy size={40} className="mb-3 opacity-90" />
+                <h4 className="font-headline font-black text-xl italic leading-none">
+                  {moment.type === 'levelup' ? 'LEVEL UP!' : '成就解锁'}
+                </h4>
+                <p className="text-[10px] font-black opacity-80 mt-2 uppercase tracking-widest">
+                  {moment.type === 'levelup' ? `晋升至 ${moment.userRank}` : moment.tags[0] ?? '新成就'}
+                </p>
+              </div>
+            ) : moment.images[0] ? (
               <div className="relative">
                 <img 
-                  src={moment.image} 
+                  src={moment.images[0]} 
                   alt="Moment" 
                   className="w-full object-cover" 
                   referrerPolicy="no-referrer" 
@@ -64,10 +74,7 @@ export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
             ) : (
               <div className="p-6 kinetic-gradient text-white flex flex-col items-center justify-center text-center aspect-square">
                 <Trophy size={40} className="mb-3 opacity-90" />
-                <h4 className="font-headline font-black text-xl italic leading-none">LEVEL UP!</h4>
-                <p className="text-[10px] font-black opacity-80 mt-2 uppercase tracking-widest">
-                  晋升至 {moment.level}
-                </p>
+                <h4 className="font-headline font-black text-xl italic leading-none">运动瞬间</h4>
               </div>
             )}
             <div className="p-4 space-y-3">
@@ -77,13 +84,13 @@ export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
               <div className="flex items-center justify-between pt-2 border-t border-outline/5">
                 <div className="flex items-center gap-2">
                   <img 
-                    src={moment.avatar} 
-                    alt={moment.user} 
+                    src={moment.userAvatar} 
+                    alt={moment.userName} 
                     className="w-6 h-6 rounded-full object-cover border border-primary/10" 
                     referrerPolicy="no-referrer" 
                   />
                   <span className="text-[9px] font-black text-on-surface-variant truncate max-w-[60px]">
-                    {moment.user}
+                    {moment.userName}
                   </span>
                 </div>
                 <button 

@@ -4,6 +4,19 @@ import { PlusCircle, Bolt, MessageCircle, Handshake, CheckCircle2 } from 'lucide
 import { PartnerRequest } from '../types';
 import { Modal } from '../components/Modal';
 
+function formatRelativeTime(iso: string): string {
+  const d = new Date(iso);
+  const now = Date.now();
+  const diffMs = now - d.getTime();
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 1) return '刚刚';
+  if (mins < 60) return `${mins}分钟前`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}小时前`;
+  const days = Math.floor(hours / 24);
+  return `${days}天前`;
+}
+
 interface PartnerPageProps {
   partners: PartnerRequest[];
 }
@@ -61,8 +74,8 @@ export const PartnerPage = ({ partners }: PartnerPageProps) => {
               <div className="flex gap-4">
                 <div className="relative">
                   <img 
-                    src={req.avatar} 
-                    alt={req.user} 
+                    src={req.userAvatar} 
+                    alt={req.userName} 
                     className="w-14 h-14 rounded-2xl object-cover border-2 border-primary/10 shadow-sm" 
                     referrerPolicy="no-referrer" 
                   />
@@ -71,24 +84,24 @@ export const PartnerPage = ({ partners }: PartnerPageProps) => {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-black text-lg">{req.user}</h3>
+                  <h3 className="font-black text-lg">{req.userName}</h3>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-lg font-black uppercase tracking-wider">
-                      {req.level}
+                      {req.userRank}
                     </span>
                     <span className="text-orange-500 text-[10px] font-black uppercase tracking-tighter">
-                      {req.rank}
+                      {req.date} {req.startTime}
                     </span>
                   </div>
                 </div>
               </div>
-              <span className="text-on-surface-variant text-[10px] font-bold opacity-60">{req.time}</span>
+              <span className="text-on-surface-variant text-[10px] font-bold opacity-60">{formatRelativeTime(req.createdAt)}</span>
             </div>
             
             <div className="bg-surface-container-low/50 p-4 rounded-2xl mb-6">
               <p className="text-on-surface font-bold leading-relaxed text-sm">
                 <span className="text-primary mr-2">#{req.sport}#</span>
-                {req.content}
+                {req.description}
               </p>
             </div>
 
