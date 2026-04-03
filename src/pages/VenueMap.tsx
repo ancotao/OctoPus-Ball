@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { MapPin, Users, Star, ArrowRight, X } from 'lucide-react';
-import { Coach, PageId } from '../types';
+import type { Coach } from '../types';
+import { mockVenueZones } from '../data';
 
 interface VenueMapProps {
   coaches: Coach[];
@@ -9,6 +10,8 @@ interface VenueMapProps {
 }
 
 export const VenueMap = ({ coaches, onSelectCoach, onBack }: VenueMapProps) => {
+  const totalInVenue = mockVenueZones.reduce((s, z) => s + z.currentCount, 0);
+
   return (
     <div className="relative h-full w-full bg-surface-container-low overflow-hidden">
       {/* 2D/3D 场馆图纸 */}
@@ -60,9 +63,9 @@ export const VenueMap = ({ coaches, onSelectCoach, onBack }: VenueMapProps) => {
         
         <div className="flex justify-between items-center mb-6">
           <div>
-            <h3 className="text-2xl font-black font-headline">篮球区在岗教练</h3>
+            <h3 className="text-2xl font-black font-headline">全馆在岗教练</h3>
             <p className="text-on-surface-variant text-xs font-bold flex items-center gap-1 mt-1">
-              <Users size={14} className="text-primary" /> 当前 4 位教练已刷脸进场
+              <Users size={14} className="text-primary" /> 场内约 {totalInVenue} 人 · 以下教练可预约
             </p>
           </div>
           <button onClick={onBack} className="p-3 bg-surface-container rounded-full active:scale-90 transition-transform">
@@ -78,7 +81,7 @@ export const VenueMap = ({ coaches, onSelectCoach, onBack }: VenueMapProps) => {
               className="bg-surface-container-low p-4 rounded-3xl flex items-center justify-between group active:scale-[0.98] transition-transform"
             >
               <div className="flex items-center gap-4">
-                <img src={coach.avatar} alt={coach.name} className="w-14 h-14 rounded-2xl object-cover shadow-sm" referrerPolicy="no-referrer" />
+                <img src={coach.avatar} alt={coach.name} className="w-14 h-14 rounded-2xl object-cover shadow-sm" referrerPolicy="no-referrer" loading="lazy" />
                 <div>
                   <h4 className="font-black text-lg">{coach.name}</h4>
                   <div className="flex items-center gap-2">

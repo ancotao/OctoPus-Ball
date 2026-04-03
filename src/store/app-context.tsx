@@ -76,16 +76,18 @@ const AppContext = createContext<{
 export function AppProvider({
   children,
   initialUser,
+  initialBookings = [],
 }: {
   children: ReactNode;
   initialUser: UserProfile;
+  initialBookings?: Booking[];
 }) {
   const [state, dispatch] = useReducer(appReducer, {
     activeTab: 'home',
     history: ['home'],
     user: initialUser,
     selectedCoach: null,
-    activeBookings: [],
+    activeBookings: initialBookings,
     isCoachMode: false,
   });
 

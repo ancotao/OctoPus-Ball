@@ -16,7 +16,8 @@ export type PageId =
   | 'course-history'
   | 'my-reviews'
   | 'settings'
-  | 'coach-apply';
+  | 'coach-apply'
+  | 'admin';
 
 // ===== 球种 =====
 export type SportType = '网球' | '羽毛球' | '篮球' | '乒乓球' | '高尔夫' | '匹克球' | '台球';

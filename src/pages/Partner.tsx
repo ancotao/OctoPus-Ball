@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { PlusCircle, Bolt, MessageCircle, Handshake, CheckCircle2 } from 'lucide-react';
-import { PartnerRequest } from '../types';
+import type { PartnerRequest } from '../types';
+import { SPORT_TYPES } from '../types';
 import { Modal } from '../components/Modal';
+import { useToast } from '../components/toast-context';
 
 function formatRelativeTime(iso: string): string {
   const d = new Date(iso);
@@ -22,6 +24,7 @@ interface PartnerPageProps {
 }
 
 export const PartnerPage = ({ partners }: PartnerPageProps) => {
+  const { showToast } = useToast();
   const [isPostModalOpen, setIsPostModalOpen] = useState(false);
   const [selectedSport, setSelectedSport] = useState('全部');
   const [matchedId, setMatchedId] = useState<string | null>(null);
@@ -49,7 +52,7 @@ export const PartnerPage = ({ partners }: PartnerPageProps) => {
       </div>
 
       <div className="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
-        {['全部', '网球', '高尔夫', '羽毛球', '篮球'].map((sport) => (
+        {['全部', ...SPORT_TYPES].map((sport) => (
           <button 
             key={sport} 
             onClick={() => setSelectedSport(sport)}
@@ -78,6 +81,7 @@ export const PartnerPage = ({ partners }: PartnerPageProps) => {
                     alt={req.userName} 
                     className="w-14 h-14 rounded-2xl object-cover border-2 border-primary/10 shadow-sm" 
                     referrerPolicy="no-referrer" 
+                    loading="lazy"
                   />
                   <div className="absolute -bottom-1 -right-1 bg-primary w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">
                     <Handshake size={10} className="text-white" />
@@ -120,7 +124,7 @@ export const PartnerPage = ({ partners }: PartnerPageProps) => {
                 )}
               </button>
               <button 
-                onClick={() => alert('私信功能开发中...')}
+                onClick={() => showToast('私信功能开发中')}
                 className="bg-surface-container-highest/30 text-on-surface p-4 rounded-2xl active:scale-90 transition-transform"
               >
                 <MessageCircle size={20} />
@@ -155,7 +159,7 @@ export const PartnerPage = ({ partners }: PartnerPageProps) => {
           </div>
           <button 
             onClick={() => {
-              alert('发布成功！');
+              showToast('发布成功！');
               setIsPostModalOpen(false);
             }}
             className="w-full kinetic-gradient text-white py-5 rounded-[2rem] font-black text-lg shadow-xl shadow-primary/20 active:scale-[0.98] transition-transform"

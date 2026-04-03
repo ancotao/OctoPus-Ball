@@ -1,21 +1,67 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Play, Verified, Award, Calendar, Star, MapPin, ArrowRight, Video, ChevronRight, MessageCircle, Clock, CheckCircle2, X } from 'lucide-react';
-import { Coach } from '../types';
+import type { Coach } from '../types';
 import { Modal } from '../components/Modal';
+import { useApp } from '../store/app-context';
+import { useToast } from '../components/toast-context';
+import { createBooking, getBookings } from '../services/booking-service';
+import { deduct, getBalance } from '../services/wallet-service';
 
 interface CoachProfileProps {
   coach: Coach;
-  onBack: () => void;
 }
 
-export const CoachProfile = ({ coach, onBack }: CoachProfileProps) => {
+function addOneHour(t: string): string {
+  const [h, m] = t.split(':').map(Number);
+  return `${String((h + 1) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+export const CoachProfile = ({ coach }: CoachProfileProps) => {
+  const { state, dispatch } = useApp();
+  const { showToast } = useToast();
+  const { user } = state;
+
   const [isBookModalOpen, setIsBookModalOpen] = useState(false);
   const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
   const [selectedDate, setSelectedDate] = useState<number>(12);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   const times = ['09:00', '10:00', '14:00', '16:00', '19:00', '20:00'];
+
+  const confirmBooking = async () => {
+    if (!selectedTime) {
+      showToast('请选择预约时段');
+      return;
+    }
+    const venueFee = Math.min(500, Math.round(coach.price * 1.2));
+    try {
+      await deduct(venueFee, '预约场租');
+    } catch {
+      showToast('余额不足，请先充值');
+      return;
+    }
+    const sport = coach.sports[0] ?? '网球';
+    const dateStr = `2026-04-${String(selectedDate).padStart(2, '0')}`;
+    await createBooking({
+      userId: user.id,
+      coachId: coach.id,
+      coachName: coach.name,
+      coachAvatar: coach.avatar,
+      sport,
+      date: dateStr,
+      startTime: selectedTime,
+      endTime: addOneHour(selectedTime),
+      zone: coach.currentZone ?? `${sport}区`,
+      venueFee,
+    });
+    const all = await getBookings(user.id);
+    dispatch({ type: 'SET_BOOKINGS', bookings: all });
+    const bal = await getBalance();
+    dispatch({ type: 'UPDATE_USER', user: { balance: bal } });
+    showToast(`预约成功！${dateStr} ${selectedTime} · ${coach.name}`);
+    setIsBookModalOpen(false);
+  };
 
   return (
     <div className="space-y-8 pb-32">
@@ -26,6 +72,7 @@ export const CoachProfile = ({ coach, onBack }: CoachProfileProps) => {
           alt={coach.name} 
           className="w-full h-full object-cover" 
           referrerPolicy="no-referrer" 
+          loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-on-background/90 via-on-background/20 to-transparent flex flex-col justify-end p-8">
           <div className="flex items-center gap-3 mb-4">
@@ -266,14 +313,8 @@ export const CoachProfile = ({ coach, onBack }: CoachProfileProps) => {
           </div>
 
           <button 
-            onClick={() => {
-              if (!selectedTime) {
-                alert('请选择预约时段');
-                return;
-              }
-              alert(`预约成功！\n时间：4月${selectedDate}日 ${selectedTime}\n教练：${coach.name}`);
-              setIsBookModalOpen(false);
-            }}
+            type="button"
+            onClick={() => void confirmBooking()}
             className="w-full kinetic-gradient text-white py-5 rounded-[2rem] font-black text-lg shadow-xl shadow-primary/20 active:scale-[0.98] transition-transform"
           >
             确认预约

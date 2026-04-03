@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Trophy, Award, Zap, ChevronRight, Star, Flame, Bolt, Info } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+import { Trophy, Zap, ChevronRight, Star, Flame, Bolt } from 'lucide-react';
+
+type HonorPerk = {
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  status: 'Unlocked' | 'Locked';
+  details: string;
+};
 import { Modal } from '../components/Modal';
 
 interface HonorWallProps {
@@ -8,7 +17,7 @@ interface HonorWallProps {
 }
 
 export const HonorWall = ({ onBack }: HonorWallProps) => {
-  const [selectedPerk, setSelectedPerk] = useState<any>(null);
+  const [selectedPerk, setSelectedPerk] = useState<HonorPerk | null>(null);
 
   const ranks = [
     { id: 'newbie', label: '波波萌新', level: '青铜', icon: '🥉', color: 'text-orange-400', achieved: true },
@@ -18,7 +27,7 @@ export const HonorWall = ({ onBack }: HonorWallProps) => {
     { id: 'legend', label: '波波传奇', level: '王者', icon: '🔥', color: 'text-red-500', achieved: false },
   ];
 
-  const perks = [
+  const perks: HonorPerk[] = [
     { icon: Zap, title: '预约时间预留', desc: '预约时间额外预留 30min', status: 'Unlocked', details: '作为黄金会员，您在预约场地或教练时，系统将为您额外锁定 30 分钟的准备时间，确保您能从容开始运动。' },
     { icon: Star, title: '拼场社交', desc: '解锁拼场社交功能', status: 'Unlocked', details: '您可以主动发起或加入其他会员发起的拼场需求，在运动中结识志同道合的朋友。' },
     { icon: Flame, title: '免预约费', desc: '月运动时长 > 60h 自动解锁', status: 'Locked', details: '当您本月在场馆内的有效运动时长超过 60 小时，下个月将免除所有场地的预约手续费。' }

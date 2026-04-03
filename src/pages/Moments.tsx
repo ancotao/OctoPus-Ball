@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Share2, Star, MapPin, Trophy, Plus, Camera, Image as ImageIcon } from 'lucide-react';
-import { Moment, PageId } from '../types';
+import type { Moment, PageId } from '../types';
 import { Modal } from '../components/Modal';
+import { useToast } from '../components/toast-context';
 
 interface MomentsPageProps {
   moments: Moment[];
@@ -10,6 +11,7 @@ interface MomentsPageProps {
 }
 
 export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
+  const { showToast } = useToast();
   const [isPostModalOpen, setIsPostModalOpen] = useState(false);
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
 
@@ -63,6 +65,7 @@ export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
                   alt="Moment" 
                   className="w-full object-cover" 
                   referrerPolicy="no-referrer" 
+                  loading="lazy"
                 />
                 {moment.location && (
                   <div className="absolute bottom-3 left-3 bg-white/80 backdrop-blur-md px-2 py-1 rounded-lg flex items-center gap-1">
@@ -88,6 +91,7 @@ export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
                     alt={moment.userName} 
                     className="w-6 h-6 rounded-full object-cover border border-primary/10" 
                     referrerPolicy="no-referrer" 
+                    loading="lazy"
                   />
                   <span className="text-[9px] font-black text-on-surface-variant truncate max-w-[60px]">
                     {moment.userName}
@@ -143,7 +147,7 @@ export const MomentsPage = ({ moments, onNavigate }: MomentsPageProps) => {
           </div>
           <button 
             onClick={() => {
-              alert('发布成功！');
+              showToast('发布成功！');
               setIsPostModalOpen(false);
             }}
             className="w-full kinetic-gradient text-white py-5 rounded-[2rem] font-black text-lg shadow-xl shadow-primary/20 active:scale-[0.98] transition-transform"

@@ -4,3 +4,4 @@ export { mockPartners } from './mock-partners';
 export { mockUser } from './mock-user';
 export { mockVenueZones } from './mock-venue';
 export { mockBookings } from './mock-bookings';
+export { HOME_ANNOUNCEMENTS } from './mock-announcements';

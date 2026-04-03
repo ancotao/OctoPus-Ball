@@ -30,6 +30,7 @@ export const Header = ({ title, showBack = false, onBack }: HeaderProps) => (
           src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" 
           alt="User" 
           referrerPolicy="no-referrer" 
+          loading="lazy"
           className="w-full h-full object-cover"
         />
       </div>

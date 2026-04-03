@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import { useToast } from '../components/toast-context';
 import { Download, Share2, QrCode, Zap, Trophy, Flame, Bolt } from 'lucide-react';
 
 interface PosterPageProps {
@@ -6,6 +7,7 @@ interface PosterPageProps {
 }
 
 export const PosterPage = ({ onBack }: PosterPageProps) => {
+  const { showToast } = useToast();
   return (
     <div className="h-full flex flex-col bg-surface-container-low p-6 gap-6">
       {/* 海报预览区域 */}
@@ -38,6 +40,7 @@ export const PosterPage = ({ onBack }: PosterPageProps) => {
               alt="Avatar" 
               className="w-20 h-20 rounded-[2rem] object-cover border-4 border-primary/10" 
               referrerPolicy="no-referrer" 
+              loading="lazy"
             />
             <div>
               <h3 className="text-2xl font-black font-headline italic">李波波</h3>
@@ -85,13 +88,13 @@ export const PosterPage = ({ onBack }: PosterPageProps) => {
       {/* 操作按钮 */}
       <div className="flex gap-4">
         <button 
-          onClick={() => alert('海报已保存至相册')}
+          onClick={() => showToast('海报已保存至相册')}
           className="flex-1 bg-white text-on-surface py-5 rounded-[2rem] font-black text-sm flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-transform"
         >
           <Download size={20} /> 保存相册
         </button>
         <button 
-          onClick={() => alert('分享功能开发中...')}
+          onClick={() => showToast('分享功能开发中...')}
           className="flex-1 bg-primary text-white py-5 rounded-[2rem] font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-primary/20 active:scale-95 transition-transform"
         >
           <Share2 size={20} /> 分享好友

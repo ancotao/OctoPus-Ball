@@ -1,9 +1,10 @@
-import { 
-  Home as HomeIcon, 
-  Zap, 
-  Handshake, 
-  Users, 
-  User 
+import type { LucideIcon } from 'lucide-react';
+import {
+  Home as HomeIcon,
+  Zap,
+  Handshake,
+  Users,
+  User,
 } from 'lucide-react';
 import { PageId } from '../types';
 
@@ -13,7 +14,7 @@ interface BottomNavProps {
 }
 
 export const BottomNav = ({ activeTab, setActiveTab }: BottomNavProps) => {
-  const tabs: { id: PageId; label: string; icon: any }[] = [
+  const tabs: { id: PageId; label: string; icon: LucideIcon }[] = [
     { id: 'home', label: '首页', icon: HomeIcon },
     { id: 'coach', label: '教练', icon: Zap },
     { id: 'partner', label: '搭子', icon: Handshake },
