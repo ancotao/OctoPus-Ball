@@ -1,9 +1,12 @@
 import type { Coach } from '../types';
 
+const STORE_ID = 'store-001';
+
 export const mockCoaches: Coach[] = [
   // ===== 网球 =====
   {
     id: 'coach-001',
+    storeId: STORE_ID,
     name: '陈志豪',
     title: 'ITF 认证网球教练',
     avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face',
@@ -28,6 +31,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-002',
+    storeId: STORE_ID,
     name: '林婉如',
     title: '国家级网球教练',
     avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop&crop=face',
@@ -51,6 +55,7 @@ export const mockCoaches: Coach[] = [
   // ===== 羽毛球 =====
   {
     id: 'coach-003',
+    storeId: STORE_ID,
     name: '王大鹏',
     title: '前国家队陪练',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=face',
@@ -75,6 +80,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-004',
+    storeId: STORE_ID,
     name: '赵小敏',
     title: '羽毛球专项教练',
     avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face',
@@ -96,6 +102,7 @@ export const mockCoaches: Coach[] = [
   // ===== 篮球 =====
   {
     id: 'coach-005',
+    storeId: STORE_ID,
     name: '张凯文',
     title: 'USAB 认证篮球教练',
     avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face',
@@ -119,6 +126,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-006',
+    storeId: STORE_ID,
     name: '李栋梁',
     title: '青少年篮球训练师',
     avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop&crop=face',
@@ -142,6 +150,7 @@ export const mockCoaches: Coach[] = [
   // ===== 乒乓球 =====
   {
     id: 'coach-007',
+    storeId: STORE_ID,
     name: '孙明远',
     title: '全国乒乓球锦标赛冠军',
     avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=face',
@@ -166,6 +175,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-008',
+    storeId: STORE_ID,
     name: '周雅琪',
     title: '乒乓球技术教练',
     avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop&crop=face',
@@ -187,6 +197,7 @@ export const mockCoaches: Coach[] = [
   // ===== 高尔夫 =====
   {
     id: 'coach-009',
+    storeId: STORE_ID,
     name: '刘俊杰',
     title: 'PGA 认证高尔夫教练',
     avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=face',
@@ -211,6 +222,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-010',
+    storeId: STORE_ID,
     name: '吴静怡',
     title: '高尔夫入门教练',
     avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&h=200&fit=crop&crop=face',
@@ -232,6 +244,7 @@ export const mockCoaches: Coach[] = [
   // ===== 匹克球 =====
   {
     id: 'coach-011',
+    storeId: STORE_ID,
     name: '黄伟强',
     title: '匹克球推广大使',
     avatar: 'https://images.unsplash.com/photo-1552058544-f2b08422138a?w=200&h=200&fit=crop&crop=face',
@@ -255,6 +268,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-012',
+    storeId: STORE_ID,
     name: '郑思琦',
     title: '匹克球教练',
     avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=face',
@@ -276,6 +290,7 @@ export const mockCoaches: Coach[] = [
   // ===== 台球 =====
   {
     id: 'coach-013',
+    storeId: STORE_ID,
     name: '马俊辉',
     title: '职业台球选手',
     avatar: 'https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=200&h=200&fit=crop&crop=face',
@@ -300,6 +315,7 @@ export const mockCoaches: Coach[] = [
   },
   {
     id: 'coach-014',
+    storeId: STORE_ID,
     name: '杨晓燕',
     title: '花式台球教练',
     avatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&h=200&fit=crop&crop=face',

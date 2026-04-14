@@ -5,64 +5,58 @@ import {
   type Dispatch,
   type ReactNode,
 } from 'react';
-import type { Booking, Coach, PageId, UserProfile } from '../types';
+import type { Booking, UserProfile } from '../types';
+
+const DEFAULT_STORE_ID = 'store-001';
 
 interface AppState {
-  activeTab: PageId;
-  history: PageId[];
   user: UserProfile;
-  selectedCoach: Coach | null;
   activeBookings: Booking[];
   isCoachMode: boolean;
+  currentStoreId: string;
 }
 
 type AppAction =
-  | { type: 'NAVIGATE_TO'; page: PageId }
-  | { type: 'GO_BACK' }
-  | { type: 'SET_TAB'; tab: PageId }
-  | { type: 'SELECT_COACH'; coach: Coach }
-  | { type: 'CLEAR_COACH' }
   | { type: 'TOGGLE_COACH_MODE' }
   | { type: 'UPDATE_USER'; user: Partial<UserProfile> }
-  | { type: 'SET_BOOKINGS'; bookings: Booking[] };
+  | { type: 'SET_BOOKINGS'; bookings: Booking[] }
+  | { type: 'ADD_BOOKING'; booking: Booking }
+  | { type: 'CANCEL_BOOKING'; bookingId: string }
+  | { type: 'SET_CURRENT_STORE'; storeId: string }
+  | { type: 'ADD_BALANCE'; delta: number }
+  | { type: 'ADD_POINTS'; delta: number };
 
 function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
-    case 'NAVIGATE_TO':
-      return {
-        ...state,
-        activeTab: action.page,
-        history: [...state.history, action.page],
-      };
-    case 'GO_BACK': {
-      if (state.history.length <= 1) return state;
-      const newHistory = state.history.slice(0, -1);
-      const prevPage = newHistory[newHistory.length - 1];
-      return {
-        ...state,
-        history: newHistory,
-        activeTab: prevPage,
-        selectedCoach:
-          prevPage === 'coach-profile' ? state.selectedCoach : null,
-      };
-    }
-    case 'SET_TAB':
-      return {
-        ...state,
-        activeTab: action.tab,
-        history: [action.tab],
-        selectedCoach: null,
-      };
-    case 'SELECT_COACH':
-      return { ...state, selectedCoach: action.coach };
-    case 'CLEAR_COACH':
-      return { ...state, selectedCoach: null };
     case 'TOGGLE_COACH_MODE':
       return { ...state, isCoachMode: !state.isCoachMode };
     case 'UPDATE_USER':
       return { ...state, user: { ...state.user, ...action.user } };
     case 'SET_BOOKINGS':
       return { ...state, activeBookings: action.bookings };
+    case 'ADD_BOOKING':
+      return { ...state, activeBookings: [action.booking, ...state.activeBookings] };
+    case 'CANCEL_BOOKING':
+      return {
+        ...state,
+        activeBookings: state.activeBookings.map((b) =>
+          b.id === action.bookingId ? { ...b, status: 'cancelled' as const } : b,
+        ),
+      };
+    case 'SET_CURRENT_STORE':
+      return { ...state, currentStoreId: action.storeId };
+    case 'ADD_BALANCE':
+      return {
+        ...state,
+        user: { ...state.user, balance: Math.max(0, state.user.balance + action.delta) },
+      };
+    case 'ADD_POINTS': {
+      const newPoints = Math.max(0, state.user.battlePoints + action.delta);
+      return {
+        ...state,
+        user: { ...state.user, battlePoints: newPoints },
+      };
+    }
     default:
       return state;
   }
@@ -77,18 +71,18 @@ export function AppProvider({
   children,
   initialUser,
   initialBookings = [],
+  initialStoreId = DEFAULT_STORE_ID,
 }: {
   children: ReactNode;
   initialUser: UserProfile;
   initialBookings?: Booking[];
+  initialStoreId?: string;
 }) {
   const [state, dispatch] = useReducer(appReducer, {
-    activeTab: 'home',
-    history: ['home'],
     user: initialUser,
-    selectedCoach: null,
     activeBookings: initialBookings,
     isCoachMode: false,
+    currentStoreId: initialStoreId,
   });
 
   return (
