@@ -21,6 +21,9 @@ import { RechargePage } from '../pages/Recharge';
 import { SubCardManagePage } from '../pages/SubCardManage';
 import { VenueMap } from '../pages/VenueMap';
 import { CoachApplyPage } from '../pages/CoachApply';
+import { CourseHistoryPage } from '../pages/CourseHistory';
+import { MyReviewsPage } from '../pages/MyReviews';
+import { SettingsPage } from '../pages/Settings';
 import { useApp } from '../store/app-context';
 import { Search } from 'lucide-react';
 
@@ -127,6 +130,9 @@ function MemberProfileRoute() {
           'booking-history': '/bookings',
           'sub-card': '/sub-cards',
           'coach-apply': '/coach-apply',
+          'course-history': '/course-history',
+          'my-reviews': '/my-reviews',
+          settings: '/settings',
         };
         navigate(map[page] ?? '/member');
       }}
@@ -188,6 +194,9 @@ export function MemberRoutes() {
       <Route path="/recharge" element={<RechargeRoute />} />
       <Route path="/sub-cards" element={<SubCardManagePage />} />
       <Route path="/bookings" element={<BookingHistoryPage />} />
+      <Route path="/course-history" element={<CourseHistoryPage />} />
+      <Route path="/my-reviews" element={<MyReviewsPage />} />
+      <Route path="/settings" element={<SettingsPage />} />
       <Route path="/coach-apply" element={<CoachApplyPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Route>

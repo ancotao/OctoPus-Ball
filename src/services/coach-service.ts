@@ -77,15 +77,25 @@ export async function getCoachSchedule(
     { start: '20:00', end: '21:00' },
   ];
 
+  // 确定性哈希：用 coachId + dayOff + 时段索引生成稳定状态，避免随机导致 UI 不稳定
+  function deterministicStatus(seed: string): CoachScheduleSlot['status'] {
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
+    const v = Math.abs(h) % 10;
+    if (v < 5) return 'available';
+    if (v < 8) return 'booked';
+    return 'unavailable';
+  }
+
   for (let dayOff = 0; dayOff < 7; dayOff++) {
     const d = new Date(baseDate);
     d.setDate(d.getDate() + dayOff);
     const dateStr = d.toISOString().split('T')[0];
 
-    for (const block of timeBlocks) {
-      const rand = Math.random();
-      const status = rand < 0.5 ? 'available' : rand < 0.8 ? 'booked' : 'unavailable';
-      const currentStudents = status === 'booked' ? Math.floor(Math.random() * 3) + 1 : 0;
+    for (let bi = 0; bi < timeBlocks.length; bi++) {
+      const block = timeBlocks[bi];
+      const status = deterministicStatus(`${coachId}-${dayOff}-${bi}`);
+      const currentStudents = status === 'booked' ? 1 : 0;
 
       slots.push({
         id: `slot-${coachId}-${dateStr}-${block.start}`,
@@ -93,7 +103,7 @@ export async function getCoachSchedule(
         date: dateStr,
         startTime: block.start,
         endTime: block.end,
-        status: status as CoachScheduleSlot['status'],
+        status,
         maxStudents: 3,
         currentStudents,
       });

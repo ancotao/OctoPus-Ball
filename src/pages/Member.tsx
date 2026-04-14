@@ -249,11 +249,36 @@ export const MemberPage = ({ user, onNavigate }: MemberPageProps) => {
               <p className="text-xs text-on-surface-variant font-medium">钱包充值与会员卡购买</p>
             </div>
           </div>
-          <ChevronRight
-            size={24}
-            className="text-outline/30 group-hover:translate-x-1 transition-transform"
-          />
+          <ChevronRight size={24} className="text-outline/30 group-hover:translate-x-1 transition-transform" />
         </button>
+
+        {(['course-history', 'my-reviews', 'settings'] as const).map((page) => {
+          const cfg: Record<string, { label: string; desc: string; color: string; icon: string }> = {
+            'course-history': { label: '课程记录', desc: '历史课程与战力积分明细', color: 'bg-teal-500 shadow-teal-500/20', icon: 'history_edu' },
+            'my-reviews': { label: '我的评价', desc: '给教练的评价与评分', color: 'bg-pink-500 shadow-pink-500/20', icon: 'rate_review' },
+            settings: { label: '设置', desc: '通知偏好、门店与账号', color: 'bg-slate-500 shadow-slate-500/20', icon: 'settings' },
+          };
+          const c = cfg[page];
+          return (
+            <button
+              key={page}
+              type="button"
+              onClick={() => onNavigate(page)}
+              className="w-full bg-white p-6 rounded-3xl flex items-center justify-between group shadow-sm border border-outline/5 active:scale-[0.98] transition-transform"
+            >
+              <div className="flex items-center gap-5">
+                <div className={`w-14 h-14 rounded-2xl ${c.color} text-white flex items-center justify-center shadow-lg`}>
+                  <span className="material-symbols-outlined text-2xl">{c.icon}</span>
+                </div>
+                <div className="text-left">
+                  <h3 className="font-black text-lg">{c.label}</h3>
+                  <p className="text-xs text-on-surface-variant font-medium">{c.desc}</p>
+                </div>
+              </div>
+              <ChevronRight size={24} className="text-outline/30 group-hover:translate-x-1 transition-transform" />
+            </button>
+          );
+        })}
       </div>
 
       <Modal
