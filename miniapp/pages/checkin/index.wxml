@@ -1,0 +1,28 @@
+<view class="page checkin-page" wx:if="{{session}}">
+  <view class="checkin-metrics">
+    <view class="checkin-metric">
+      <text class="checkin-metric-k">今日学习时长</text>
+      <view class="checkin-metric-v"><text class="checkin-num">1.5</text><text class="checkin-unit">小时</text></view>
+    </view>
+    <view class="checkin-metric">
+      <text class="checkin-metric-k">预计获得积分</text>
+      <view class="checkin-metric-v checkin-metric-v--pri"><text class="checkin-num">+450</text></view>
+    </view>
+  </view>
+
+  <view class="checkin-qr-card">
+    <view class="checkin-qr-pattern" />
+    <view class="checkin-qr-box">
+      <text class="checkin-qr-icon">▦</text>
+      <text class="checkin-qr-hint">会员码示意</text>
+    </view>
+    <view class="checkin-qr-title">扫码进场</view>
+    <view class="checkin-qr-desc">向教练或场地闸机出示会员码完成签到；下课后再扫一次完成核销。</view>
+  </view>
+
+  <view class="checkin-panel">
+    <view class="checkin-panel-h">结课与战力</view>
+    <view class="checkin-panel-desc">将最近一条「已确认」预约标记为已上完课，并模拟发放战力积分。</view>
+    <button class="primary-btn" bindtap="completeCourse">模拟结课并发放战力</button>
+  </view>
+</view>

@@ -1,0 +1,80 @@
+<view class="tab-page moments-page">
+  <view class="moments-head">
+    <view>
+      <view class="moments-h2">Moments <text class="moments-h2-accent">动态</text></view>
+      <view class="moments-sub">见证每一个网球瞬间，连接每一位运动同好。</view>
+    </view>
+    <view class="moments-badges">
+      <text class="moments-live">Live</text>
+      <text class="moments-top">Top Ranking</text>
+    </view>
+  </view>
+
+  <view class="moments-grid">
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="moment-card">
+        <block wx:if="{{item.type === 'levelup'}}">
+          <view class="moment-lu">
+            <text class="moment-lu-ico">🏅</text>
+            <text class="moment-lu-title">LEVEL UP!</text>
+            <text class="moment-lu-sub">晋升至 {{item.levelTitle}}</text>
+          </view>
+        </block>
+        <block wx:elif="{{item.type === 'tips'}}">
+          <view class="moment-img-wrap">
+            <image class="moment-img moment-img--wide" src="{{item.coverImage}}" mode="aspectFill" />
+            <view class="moment-tip-badge">COACH TIPS</view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="moment-img-wrap">
+            <image class="moment-img" src="{{item.coverImage}}" mode="aspectFill" />
+            <view class="moment-loc" wx:if="{{item.location}}">
+              <text class="moment-loc-t">📍 {{item.location}}</text>
+            </view>
+          </view>
+        </block>
+
+        <view class="moment-body">
+          <text class="moment-content">{{item.content}}</text>
+          <view class="moment-meta">
+            <view class="moment-user">
+              <view class="moment-avatar-placeholder">{{item.avatarChar}}</view>
+              <text class="moment-uname {{item.type === 'tips' ? 'moment-uname--coach' : ''}}">{{item.userName}}</text>
+            </view>
+            <text class="moment-like">♡ {{item.likes}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <button class="moments-fab" bindtap="openPost">✨ 发动态</button>
+
+  <view class="moments-pub-mask" wx:if="{{postOpen}}" catchtap="closePost">
+    <view class="moments-pub-panel" catchtap="noop">
+      <view class="moments-pub-title">分享运动瞬间</view>
+      <textarea
+        class="moments-pub-textarea"
+        placeholder="这一刻的想法…"
+        maxlength="500"
+        value="{{postContent}}"
+        bindinput="onPostInput"
+      />
+      <button class="primary-btn" bindtap="submitPost">发表</button>
+      <button class="ghost-btn moments-pub-cancel" bindtap="closePost">取消</button>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="bottom-nav__item {{item.active ? 'bottom-nav__item--active' : ''}}"
+        data-url="{{item.url}}"
+        bindtap="handleTabTap"
+      >
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+</view>

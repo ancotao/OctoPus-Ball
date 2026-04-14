@@ -1,0 +1,74 @@
+.honor-page {
+  padding: 24rpx 28rpx 48rpx;
+}
+
+.honor-hero {
+  position: relative;
+  background: linear-gradient(135deg, #006a34 0%, #0d8f4a 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 36rpx;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.honor-hero-deco {
+  position: absolute;
+  right: 20rpx;
+  top: 20rpx;
+  font-size: 120rpx;
+  opacity: 0.2;
+}
+
+.honor-rank-name {
+  position: relative;
+  z-index: 1;
+  font-size: 48rpx;
+  font-weight: 900;
+}
+
+.honor-bp {
+  position: relative;
+  z-index: 1;
+  margin-top: 12rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  opacity: 0.95;
+}
+
+.honor-sub {
+  position: relative;
+  z-index: 1;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.honor-section {
+  margin-top: 32rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 12rpx 32rpx rgba(37, 47, 61, 0.06);
+}
+
+.honor-h2 {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #252f3d;
+  margin-bottom: 20rpx;
+}
+
+.honor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.honor-item {
+  padding: 24rpx;
+  background: #eaf1ff;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #252f3d;
+}

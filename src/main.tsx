@@ -4,14 +4,14 @@ import App from './App.tsx';
 import './index.css';
 import { AppProvider } from './store/app-context';
 import { ToastProvider } from './components/toast-context';
-import { mockBookings, mockUser } from './data';
+import { mockBookings, mockGuestUser } from './data';
 
-const initialBookings = mockBookings.filter((b) => b.userId === mockUser.id);
+const initialBookings = mockBookings.filter((b) => b.userId === mockGuestUser.id);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ToastProvider>
-      <AppProvider initialUser={mockUser} initialBookings={initialBookings}>
+      <AppProvider initialUser={mockGuestUser} initialBookings={initialBookings}>
         <App />
       </AppProvider>
     </ToastProvider>

@@ -1,8 +1,28 @@
 import type { UserProfile } from '../types';
 
+/** 新用户默认：游客模式，首页/教练等浏览与会员一致，引导注册开卡 */
+export const mockGuestUser: UserProfile = {
+  id: 'guest-001',
+  name: '游客',
+  avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=face',
+  phone: '',
+  cardType: '游客',
+  balance: 0,
+  battlePoints: 0,
+  rank: '波波萌新',
+  learningHours: 0,
+  totalHours: 0,
+  coachCount: 0,
+  badgeCount: 0,
+  isCoach: false,
+  subCards: [],
+  noShowCount: 0,
+  joinDate: '',
+};
+
 export const mockUser: UserProfile = {
   id: 'user-001',
-  name: '章鱼小丸子',
+  name: 'Octo Fan',
   avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=face',
   phone: '138****8888',
   cardType: '年卡',

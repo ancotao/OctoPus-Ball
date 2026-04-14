@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="panel-card">
+    <view class="section-title">副卡管理</view>
+    <view class="section-subtitle">支持查看额度、冻结与家庭共享</view>
+  </view>
+
+  <block wx:for="{{subCards}}" wx:key="id">
+    <view class="list-card">
+      <view class="row-between">
+        <view style="font-size: 30rpx; font-weight: 800;">{{item.holderName}}</view>
+        <view class="tag">{{item.status}}</view>
+      </view>
+      <view class="muted" style="margin-top: 12rpx;">月限额 ¥{{item.monthlyLimit}} · 已用 ¥{{item.monthlyUsed}}</view>
+      <view class="sub-progress" style="margin-top: 16rpx;">
+        <view class="sub-progress-bar" style="width: {{item.usagePercent}}%;" />
+      </view>
+    </view>
+  </block>
+
+  <view class="panel-card" wx:if="{{!subCards.length}}">
+    <view class="muted">暂无副卡。主卡会员可在前台办理家庭副卡后在此查看额度。</view>
+  </view>
+</view>

@@ -1,0 +1,22 @@
+<view class="page recharge-page">
+  <view class="recharge-head">
+    <view class="recharge-h1">充值与会员</view>
+    <view class="recharge-sub">选择适合你的卡种，解锁预约与场地权益</view>
+  </view>
+
+  <block wx:for="{{plans}}" wx:key="id">
+    <view class="recharge-card">
+      <view class="recharge-card-top">
+        <view>
+          <view class="recharge-title">{{item.title}}</view>
+          <view class="recharge-desc">{{item.desc}}</view>
+        </view>
+        <view class="recharge-price-wrap">
+          <text class="recharge-yen">¥</text>
+          <text class="recharge-price">{{item.price}}</text>
+        </view>
+      </view>
+      <button class="recharge-btn" data-id="{{item.id}}" bindtap="choosePlan">选择 {{item.title}}</button>
+    </view>
+  </block>
+</view>

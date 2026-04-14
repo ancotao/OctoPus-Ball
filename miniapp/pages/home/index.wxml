@@ -1,0 +1,177 @@
+<view class="home-page" wx:if="{{session}}">
+  <!-- 对齐 stitch：Live News → 热力图 → Bento → 引导 → 快捷 → 悬浮预约条 -->
+
+  <view class="home-news">
+    <view class="home-news-badge">Live News</view>
+    <swiper
+      class="home-news-swiper"
+      vertical
+      autoplay
+      circular
+      interval="2800"
+      duration="500"
+      display-multiple-items="1"
+    >
+      <block wx:for="{{announcements}}" wx:key="*this">
+        <swiper-item>
+          <view class="home-news-line">
+            <text class="home-news-dot">●</text>
+            <text class="home-news-text">{{item}}</text>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <view class="home-section">
+    <view class="home-section-head">
+      <view>
+        <view class="home-h2">场馆实时热力图</view>
+        <view class="home-sub-primary">当前店内: {{totalInVenue}} 人</view>
+      </view>
+      <button class="home-link-btn" bindtap="goBookings">全部视角 ›</button>
+    </view>
+
+    <view class="home-heatmap-shell">
+      <view class="home-heatmap-grid">
+        <view class="home-zone home-zone--a home-zone--busy">
+          <view class="home-zone-glow home-zone-glow--pri" />
+          <view class="home-zone-name">篮球 A 区</view>
+          <view>
+            <view class="home-zone-num home-zone-num--pri">42</view>
+            <view class="home-zone-cap">满载率 84%</view>
+          </view>
+        </view>
+        <view class="home-zone home-zone--b home-zone--tall home-zone--mod">
+          <view class="home-zone-glow home-zone-glow--mint" />
+          <view class="home-zone-name">羽毛球 A</view>
+          <view>
+            <view class="home-zone-num">18</view>
+            <view class="home-zone-cap">空闲 2 场地</view>
+          </view>
+        </view>
+        <view class="home-zone home-zone--c home-zone--mod">
+          <view class="home-zone-name">篮球 B 区</view>
+          <view>
+            <view class="home-zone-num">26</view>
+            <view class="home-zone-cap">满载率 52%</view>
+          </view>
+        </view>
+        <view class="home-zone home-zone--d home-zone--gym">
+          <view class="home-zone-gym-bar" />
+          <view class="home-zone-gym-mid">
+            <view class="home-zone-name">器械训练区</view>
+            <view class="home-zone-num home-zone-num--onpc">34</view>
+          </view>
+          <view class="home-zone-bars">
+            <view class="home-zone-bar home-zone-bar--s" />
+            <view class="home-zone-bar home-zone-bar--m" />
+            <view class="home-zone-bar home-zone-bar--s" />
+          </view>
+        </view>
+      </view>
+      <view class="home-legend">
+        <view class="home-legend-item"><view class="home-legend-dot home-legend-dot--crowded" />极度拥挤</view>
+        <view class="home-legend-item"><view class="home-legend-dot home-legend-dot--comfort" />舒适</view>
+        <view class="home-legend-item"><view class="home-legend-dot home-legend-dot--free" />空闲</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="home-bento">
+    <view class="home-bento-card" bindtap="goHonorWall">
+      <view class="home-bento-ico">🏆</view>
+      <view>
+        <view class="home-bento-label">我的段位</view>
+        <view class="home-bento-value">{{rankDisplay}}</view>
+      </view>
+      <view class="home-bento-deco">✦</view>
+    </view>
+    <view class="home-bento-card">
+      <view class="home-bento-ico home-bento-ico--fire">🔥</view>
+      <view>
+        <view class="home-bento-label">今日消耗</view>
+        <view class="home-bento-value">{{kcalDisplay}} kcal</view>
+      </view>
+      <view class="home-bento-deco">💪</view>
+    </view>
+  </view>
+
+  <view class="home-panel home-panel--register" wx:if="{{showRegisterStrip}}">
+    <view class="home-panel-title">{{session.membership.type === '游客' ? '注册成为会员' : '升级正式会员'}}</view>
+    <view class="home-panel-desc" wx:if="{{session.membership.type === '游客'}}">
+      当前为游客，页面与会员一致可浏览；注册后可领体验卡并解锁预约、扫码等完整权益。
+    </view>
+    <view class="home-panel-desc" wx:else>
+      开通计时/月卡/年卡，解锁预约教练、扫码进场等完整权益
+      <text wx:if="{{session.membership.trialHours}}"> · 体验剩余 {{session.membership.trialHours}} 小时</text>
+    </view>
+    <button
+      class="primary-btn home-panel-btn"
+      data-url="/pages/recharge/index"
+      bindtap="openLink"
+    >
+      {{session.membership.type === '游客' ? '去注册 / 开卡' : '去开通会员'}}
+    </button>
+  </view>
+
+  <view class="home-quick">
+    <button class="home-quick-item" data-url="/pages/recharge/index" bindtap="openLink">
+      <view class="home-quick-circle">💳</view>
+      <text>充值</text>
+    </button>
+    <button class="home-quick-item" bindtap="openLink" data-url="/pages/checkin/index">
+      <view class="home-quick-circle">📷</view>
+      <text>扫码进场</text>
+    </button>
+    <button class="home-quick-item" data-url="/pages/recharge/index" bindtap="openLink">
+      <view class="home-quick-circle">🎫</view>
+      <text>月卡购买</text>
+    </button>
+  </view>
+
+  <view class="home-panel home-panel--coach">
+    <view class="row-between">
+      <view>
+        <view class="home-panel-title-sm">去找教练</view>
+        <view class="home-panel-desc-sm">浏览教练货架，进入排班页发起预约</view>
+      </view>
+      <button class="ghost-btn home-panel-ghost" bindtap="goToCoach">查看教练</button>
+    </view>
+  </view>
+
+  <view class="home-spacer" />
+
+  <!-- 悬浮预约条：对齐 stitch bottom-28 -->
+  <view class="home-float" wx:if="{{nextBooking}}">
+    <view class="home-float-inner">
+      <view class="home-float-ico">⏱</view>
+      <view class="home-float-mid">
+        <view class="home-float-k">我的预约</view>
+        <view class="home-float-t">{{floatLine}}</view>
+      </view>
+      <button class="home-float-btn" bindtap="goBookings">详情</button>
+    </view>
+  </view>
+  <view class="home-float" wx:else>
+    <view class="home-float-inner home-float-inner--glass">
+      <view class="home-float-mid">
+        <view class="home-float-k">今天还没安排</view>
+        <view class="home-float-t home-float-t--muted">去约一场？</view>
+      </view>
+      <button class="home-float-btn home-float-btn--grad" bindtap="goToCoach">去找教练</button>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="bottom-nav__item {{item.active ? 'bottom-nav__item--active' : ''}}"
+        data-url="{{item.url}}"
+        bindtap="handleTabTap"
+      >
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+</view>

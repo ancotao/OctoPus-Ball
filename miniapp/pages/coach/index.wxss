@@ -1,0 +1,221 @@
+.coach-page {
+  padding-top: 8rpx;
+}
+
+.coach-filters {
+  margin-bottom: 8rpx;
+}
+
+.coach-chips {
+  white-space: nowrap;
+  display: flex;
+  flex-direction: row;
+  padding-bottom: 16rpx;
+}
+
+.coach-chip {
+  flex-shrink: 0;
+  padding: 16rpx 36rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #525c6c;
+  background: #ffffff;
+}
+
+.coach-chip--on {
+  background: #006a34;
+  color: #cdffd4;
+  box-shadow: 0 4rpx 12rpx rgba(0, 106, 52, 0.2);
+}
+
+.coach-filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.coach-filter-cell {
+  background: #eaf1ff;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coach-filter-k {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #525c6c;
+}
+
+.coach-filter-v {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #006a34;
+}
+
+.coach-gallery-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 32rpx 0 24rpx;
+}
+
+.coach-h2 {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: #252f3d;
+  letter-spacing: -0.03em;
+}
+
+.coach-sub {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #006a34;
+}
+
+.coach-sort {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #eaf1ff;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #525c6c;
+}
+
+.coach-sort-ico {
+  font-size: 24rpx;
+}
+
+.coach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+  align-items: start;
+}
+
+.coach-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 12rpx 32rpx rgba(37, 47, 61, 0.06);
+}
+
+.coach-card-cover {
+  position: relative;
+  width: 100%;
+  height: 280rpx;
+}
+
+.coach-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.coach-card-tier {
+  position: absolute;
+  top: 12rpx;
+  left: 12rpx;
+  background: rgba(26, 28, 30, 0.78);
+  padding: 8rpx 14rpx;
+  border-radius: 10rpx;
+  backdrop-filter: blur(8px);
+}
+
+.coach-card-tier-t {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.coach-card-body {
+  padding: 20rpx;
+}
+
+.coach-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.coach-card-name {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #252f3d;
+}
+
+.coach-card-octo {
+  background: #d1fae5;
+  padding: 4rpx 10rpx;
+  border-radius: 8rpx;
+}
+
+.coach-card-octo-t {
+  font-size: 18rpx;
+  font-weight: 900;
+  color: #006a34;
+}
+
+.coach-card-exp {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #525c6c;
+  font-weight: 500;
+}
+
+.coach-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 12rpx;
+}
+
+.coach-tag {
+  font-size: 18rpx;
+  padding: 6rpx 14rpx;
+  background: #dce9ff;
+  color: #525c6c;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+.coach-card-foot {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.coach-card-yen {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #006a34;
+}
+
+.coach-card-price {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #006a34;
+}
+
+.coach-card-unit {
+  font-size: 20rpx;
+  color: #525c6c;
+  margin-left: 4rpx;
+}
+
+.coach-card-go {
+  font-size: 40rpx;
+  color: #006a34;
+  font-weight: 700;
+}

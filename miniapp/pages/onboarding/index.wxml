@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="skip-row">
+    <text class="skip-link" bindtap="goHome">跳过，先逛首页</text>
+  </view>
+  <view class="hero-card">
+    <view class="section-title">章鱼波波</view>
+    <view class="section-subtitle" style="color: rgba(255,255,255,0.82);">
+      新用户注册与身份转化入口
+    </view>
+    <view class="stack-sm" style="margin-top: 32rpx;">
+      <view class="pill-dark">注册即送 2 小时体验卡</view>
+      <view class="pill-dark">支持会员开通与教练入驻</view>
+    </view>
+  </view>
+
+  <view class="panel-card">
+    <view class="label">昵称</view>
+    <input class="input" value="{{nickName}}" placeholder="请输入昵称" bindinput="onNicknameInput" />
+
+    <view class="label" style="margin-top: 24rpx;">手机号</view>
+    <input class="input" value="{{phone}}" type="number" maxlength="11" placeholder="请输入手机号" bindinput="onPhoneInput" />
+  </view>
+
+  <view class="panel-card">
+    <view class="section-title" style="font-size: 34rpx;">选择进入方式</view>
+    <view class="section-subtitle">你可以先领取体验卡，也可以直接进入会员或教练转化流程</view>
+
+    <view class="stack-sm" style="margin-top: 24rpx;">
+      <button class="primary-btn" data-mode="trial" bindtap="handleStart">领取体验卡并进入首页</button>
+      <button class="secondary-btn" data-mode="member" bindtap="handleStart">我要充值 / 开通会员</button>
+      <button class="ghost-btn" data-mode="coach" bindtap="handleStart">我要申请成为教练</button>
+    </view>
+  </view>
+</view>

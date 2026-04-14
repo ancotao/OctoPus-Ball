@@ -1,0 +1,16 @@
+.page {
+  padding-bottom: 80rpx;
+}
+
+.sub-progress {
+  height: 8rpx;
+  background: #dce9ff;
+  border-radius: 999rpx;
+  overflow: hidden;
+}
+
+.sub-progress-bar {
+  height: 100%;
+  background: #006a34;
+  border-radius: 999rpx;
+}

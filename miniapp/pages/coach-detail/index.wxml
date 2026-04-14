@@ -1,0 +1,54 @@
+<view class="page coach-detail-page" wx:if="{{coach}}">
+  <view class="cd-hero">
+    <image class="cd-hero-img" src="{{coach.coverImage}}" mode="aspectFill" />
+    <view class="cd-hero-badge">{{coach.tierLabel}}</view>
+    <view class="cd-hero-bottom">
+      <view>
+        <view class="cd-hero-name">{{coach.name}}</view>
+        <view class="cd-hero-title">{{coach.title}}</view>
+      </view>
+      <view class="cd-hero-octo">{{coach.octopusTag}}</view>
+    </view>
+  </view>
+
+  <view class="cd-bio">{{coach.bio}}</view>
+
+  <view class="cd-metrics">
+    <view class="cd-metric">
+      <text class="cd-metric-k">评分</text>
+      <text class="cd-metric-v">{{coach.rating}}</text>
+    </view>
+    <view class="cd-metric">
+      <text class="cd-metric-k">教龄</text>
+      <text class="cd-metric-v">{{coach.experience}}</text>
+    </view>
+    <view class="cd-metric cd-metric--price">
+      <text class="cd-metric-k">课时费</text>
+      <text class="cd-metric-v">¥{{coach.pricePerHour}}/h</text>
+    </view>
+  </view>
+
+  <view class="cd-tags">
+    <text wx:for="{{coach.tags}}" wx:key="*this" class="cd-tag">{{item}}</text>
+  </view>
+
+  <view class="cd-panel">
+    <view class="cd-panel-h">可预约时段</view>
+    <view class="cd-panel-sub">选择时段后发起预约</view>
+    <view class="cd-slots">
+      <block wx:for="{{coach.slots}}" wx:key="*this">
+        <view
+          class="cd-slot {{selectedSlot === item ? 'cd-slot--on' : ''}}"
+          data-slot="{{item}}"
+          bindtap="selectSlot"
+        >
+          {{item}}
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="cd-footer">
+    <button class="primary-btn cd-book" bindtap="bookNow">确认预约</button>
+  </view>
+</view>

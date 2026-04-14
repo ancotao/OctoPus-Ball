@@ -1,0 +1,9 @@
+{
+  "desc": "OctoPus Ball miniapp sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

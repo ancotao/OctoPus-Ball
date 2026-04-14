@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/onboarding/index",
+    "pages/coach/index",
+    "pages/coach-detail/index",
+    "pages/partner/index",
+    "pages/moments/index",
+    "pages/profile/index",
+    "pages/recharge/index",
+    "pages/coach-apply/index",
+    "pages/checkin/index",
+    "pages/bookings/index",
+    "pages/honor-wall/index",
+    "pages/sub-cards/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "章鱼波波",
+    "navigationBarBackgroundColor": "#f4f6ff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f6ff",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

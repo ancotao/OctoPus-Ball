@@ -1,0 +1,17 @@
+<view class="page honor-page" wx:if="{{session}}">
+  <view class="honor-hero">
+    <view class="honor-hero-deco">🏅</view>
+    <view class="honor-rank-name">{{rankLabel}}</view>
+    <view class="honor-bp">当前战力 {{session.profile.battlePoints}}</view>
+    <view class="honor-sub">继续打卡、约课与结课可提升段位</view>
+  </view>
+
+  <view class="honor-section">
+    <view class="honor-h2">已解锁特权</view>
+    <view class="honor-list">
+      <view class="honor-item">预约时间额外预留 30 分钟</view>
+      <view class="honor-item">搭子广场优先展示</view>
+      <view class="honor-item">运动海报成就卡片</view>
+    </view>
+  </view>
+</view>

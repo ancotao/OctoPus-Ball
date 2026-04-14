@@ -41,9 +41,9 @@ export function AdminPage({ onExit }: AdminPageProps) {
   const [section, setSection] = useState<AdminSection>('dashboard');
 
   return (
-    <div className="flex flex-col h-full min-h-0 -mx-6 -mt-28 pt-24 pb-8 bg-surface-container-low">
-      <header className="px-6 pb-4 flex items-center justify-between border-b border-outline/10">
-        <h1 className="text-xl font-black font-headline">章鱼波波 · 管理后台</h1>
+    <div className="flex h-full min-h-0 flex-col bg-surface-container-low">
+      <header className="flex items-center justify-between border-b border-outline/10 px-6 py-5">
+        <h1 className="text-xl font-black font-headline">OctoPus Ball · Admin</h1>
         <button
           type="button"
           onClick={onExit}

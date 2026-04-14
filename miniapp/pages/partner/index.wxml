@@ -1,0 +1,115 @@
+<view class="tab-page partner-page">
+  <view class="partner-head">
+    <view>
+      <view class="partner-h1">搭子广场</view>
+      <view class="partner-sub">填写日期、时段与人数发布组队；到店集合，无需聊天。</view>
+    </view>
+    <button class="partner-publish" bindtap="publish">＋ 发布组队</button>
+  </view>
+
+  <scroll-view class="partner-chips" scroll-x enable-flex>
+    <view
+      wx:for="{{sports}}"
+      wx:key="*this"
+      class="partner-chip {{activeSport === item ? 'partner-chip--on' : ''}}"
+      data-sport="{{item}}"
+      bindtap="selectSport"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <view class="partner-feed">
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="partner-card {{item.accent === 'highlight' ? 'partner-card--hi' : ''}}">
+        <view class="partner-card-bg" wx:if="{{item.accent === 'highlight'}}" />
+        <view class="partner-card-top">
+          <view class="partner-user">
+            <view class="partner-avatar-wrap">
+              <image class="partner-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+              <view class="partner-verified">✓</view>
+            </view>
+            <view>
+              <view class="partner-name">{{item.userName}}</view>
+              <view class="partner-badges">
+                <text class="partner-badge">{{item.rankBadge}}</text>
+                <text class="partner-level">{{item.levelLabel}}</text>
+              </view>
+            </view>
+          </view>
+          <text class="partner-time">{{item.timeAgo}}</text>
+        </view>
+        <view class="partner-meta">{{item.date}} {{item.startTime}}–{{item.endTime}} · 已报 {{item.currentPeople}}/{{item.maxPeople}} 人</view>
+        <text class="partner-desc">{{item.description}}</text>
+        <view class="partner-actions">
+          <button
+            class="partner-btn-main"
+            data-id="{{item.id}}"
+            bindtap="joinPartner"
+            disabled="{{joinedMap[item.id]}}"
+          >
+            {{joinedMap[item.id] ? '已加入' : '组队加入'}}
+          </button>
+          <button class="partner-btn-share" data-id="{{item.id}}" bindtap="sharePartner">分享</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="partner-pub-mask" wx:if="{{publishOpen}}" catchtap="closePublish">
+    <view class="partner-pub-panel" catchtap="noop">
+      <view class="partner-pub-title">发布组队需求</view>
+      <picker mode="selector" range="{{sportOptions}}" value="{{sportIdx}}" bindchange="onSportPick">
+        <view class="partner-pub-field">
+          <text class="partner-pub-k">球种</text>
+          <text class="partner-pub-v">{{sportOptions[sportIdx]}}</text>
+        </view>
+      </picker>
+      <picker mode="date" value="{{publishDate}}" start="2026-01-01" end="2030-12-31" bindchange="onDatePick">
+        <view class="partner-pub-field">
+          <text class="partner-pub-k">活动日期</text>
+          <text class="partner-pub-v">{{publishDate}}</text>
+        </view>
+      </picker>
+      <picker mode="time" value="{{publishStart}}" bindchange="onStartPick">
+        <view class="partner-pub-field">
+          <text class="partner-pub-k">开始时间</text>
+          <text class="partner-pub-v">{{publishStart}}</text>
+        </view>
+      </picker>
+      <picker mode="time" value="{{publishEnd}}" bindchange="onEndPick">
+        <view class="partner-pub-field">
+          <text class="partner-pub-k">结束时间</text>
+          <text class="partner-pub-v">{{publishEnd}}</text>
+        </view>
+      </picker>
+      <picker mode="selector" range="{{peopleLabels}}" value="{{peopleIdx}}" bindchange="onPeoplePick">
+        <view class="partner-pub-field">
+          <text class="partner-pub-k">组队人数（含您）</text>
+          <text class="partner-pub-v">{{peopleLabels[peopleIdx]}}</text>
+        </view>
+      </picker>
+      <textarea
+        class="partner-pub-textarea"
+        placeholder="补充说明选填：水平、集合点等"
+        value="{{publishDesc}}"
+        maxlength="500"
+        bindinput="onDescInput"
+      />
+      <button class="primary-btn partner-pub-submit" bindtap="submitPublish">发布到广场</button>
+      <button class="ghost-btn partner-pub-cancel" bindtap="closePublish">取消</button>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="bottom-nav__item {{item.active ? 'bottom-nav__item--active' : ''}}"
+        data-url="{{item.url}}"
+        bindtap="handleTabTap"
+      >
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+</view>

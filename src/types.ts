@@ -70,7 +70,7 @@ export interface CoachScheduleSlot {
 }
 
 // ===== 会员相关 =====
-export type MemberCardType = '计时' | '月卡' | '年卡' | '体验卡';
+export type MemberCardType = '游客' | '计时' | '月卡' | '年卡' | '体验卡';
 
 export type MemberRank = '波波萌新' | '运动健将' | '竞技精英' | '场馆主宰' | '波波传奇';
 

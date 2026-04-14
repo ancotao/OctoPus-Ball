@@ -4,7 +4,7 @@ export const mockMoments: Moment[] = [
   {
     id: 'moment-001',
     userId: 'user-001',
-    userName: '章鱼小丸子',
+    userName: 'Octo Fan',
     userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=face',
     userRank: '运动健将',
     content: '今天网球课学会了切削发球，教练说我的动作已经很标准了！继续加油💪',
@@ -17,7 +17,7 @@ export const mockMoments: Moment[] = [
     likes: 24,
     commentCount: 5,
     isLiked: false,
-    location: '章鱼波波运动中心·网球区',
+    location: 'OctoPus Ball Sports Center · Tennis',
     createdAt: '2026-04-03T09:30:00Z',
   },
   {
@@ -35,7 +35,7 @@ export const mockMoments: Moment[] = [
     likes: 67,
     commentCount: 12,
     isLiked: true,
-    location: '章鱼波波运动中心·羽毛球区',
+    location: 'OctoPus Ball Sports Center · Badminton',
     createdAt: '2026-04-02T18:45:00Z',
   },
   {
@@ -44,7 +44,7 @@ export const mockMoments: Moment[] = [
     userName: '篮球梦想家',
     userAvatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200&h=200&fit=crop&crop=face',
     userRank: '波波萌新',
-    content: '第一次来章鱼波波，场地环境太棒了！篮球区的灯光和地板都是专业级别的，下次约朋友一起来打。',
+    content: 'First time at OctoPus Ball — the venue is amazing! Pro lighting and court floors in the basketball zone. Bringing friends next time!',
     images: [
       'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600',
       'https://images.unsplash.com/photo-1559692048-79a3f837883d?w=600',
@@ -55,7 +55,7 @@ export const mockMoments: Moment[] = [
     likes: 18,
     commentCount: 3,
     isLiked: false,
-    location: '章鱼波波运动中心·篮球区',
+    location: 'OctoPus Ball Sports Center · Basketball',
     createdAt: '2026-04-02T14:20:00Z',
   },
   {
@@ -73,7 +73,7 @@ export const mockMoments: Moment[] = [
     likes: 43,
     commentCount: 8,
     isLiked: true,
-    location: '章鱼波波运动中心',
+    location: 'OctoPus Ball Sports Center',
     createdAt: '2026-04-01T20:10:00Z',
   },
   {
@@ -92,7 +92,7 @@ export const mockMoments: Moment[] = [
     likes: 31,
     commentCount: 6,
     isLiked: false,
-    location: '章鱼波波运动中心·高尔夫区',
+    location: 'OctoPus Ball Sports Center · Golf',
     createdAt: '2026-04-01T16:30:00Z',
   },
   {
@@ -110,7 +110,7 @@ export const mockMoments: Moment[] = [
     likes: 15,
     commentCount: 4,
     isLiked: false,
-    location: '章鱼波波运动中心·匹克球区',
+    location: 'OctoPus Ball Sports Center · Pickleball',
     createdAt: '2026-03-31T11:00:00Z',
   },
   {
@@ -129,13 +129,13 @@ export const mockMoments: Moment[] = [
     likes: 56,
     commentCount: 15,
     isLiked: true,
-    location: '章鱼波波运动中心·台球区',
+    location: 'OctoPus Ball Sports Center · Billiards',
     createdAt: '2026-03-30T21:15:00Z',
   },
   {
     id: 'moment-008',
     userId: 'user-001',
-    userName: '章鱼小丸子',
+    userName: 'Octo Fan',
     userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=face',
     userRank: '运动健将',
     content: '周末带娃来体验了亲子羽毛球课，小朋友玩得超开心！赵教练特别有耐心，还给每个小朋友发了小贴纸作奖励。',
@@ -148,7 +148,7 @@ export const mockMoments: Moment[] = [
     likes: 38,
     commentCount: 7,
     isLiked: false,
-    location: '章鱼波波运动中心·羽毛球区',
+    location: 'OctoPus Ball Sports Center · Badminton',
     createdAt: '2026-03-29T15:40:00Z',
   },
 ];

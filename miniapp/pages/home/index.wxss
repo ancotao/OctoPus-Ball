@@ -1,0 +1,513 @@
+/* 对齐 stitch_home/home_updated：浅底、圆角卡片、热力图网格、Bento、底栏避让 */
+
+.home-page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 320rpx;
+  box-sizing: border-box;
+}
+
+/* Live News */
+.home-news {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 16rpx 12rpx;
+  overflow: hidden;
+}
+
+.home-news-badge {
+  flex-shrink: 0;
+  background: #006a34;
+  color: #cdffd4;
+  font-size: 20rpx;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.home-news-swiper {
+  flex: 1;
+  height: 44rpx;
+}
+
+.home-news-line {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  height: 44rpx;
+}
+
+.home-news-dot {
+  color: #006a34;
+  font-size: 24rpx;
+}
+
+.home-news-text {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #525c6c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 区块标题 */
+.home-section {
+  margin-top: 32rpx;
+}
+
+.home-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.home-h2 {
+  font-size: 36rpx;
+  font-weight: 900;
+  color: #252f3d;
+  letter-spacing: -0.02em;
+}
+
+.home-sub-primary {
+  margin-top: 8rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #006a34;
+}
+
+.home-link-btn {
+  margin: 0;
+  padding: 0 8rpx;
+  background: transparent;
+  border: none;
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #006a34;
+  line-height: 1.2;
+}
+
+.home-link-btn::after {
+  border: none;
+}
+
+/* 热力图容器 380px ≈ 760rpx */
+.home-heatmap-shell {
+  background: #eaf1ff;
+  border-radius: 32rpx;
+  padding: 24rpx;
+  height: 760rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.home-heatmap-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: 24rpx;
+}
+
+.home-zone {
+  position: relative;
+  border-radius: 24rpx;
+  padding: 20rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.home-zone--a {
+  grid-column: 1;
+  grid-row: 1;
+  background: rgba(0, 106, 52, 0.06);
+  border: 2rpx solid rgba(0, 106, 52, 0.2);
+}
+
+.home-zone--b {
+  grid-column: 2;
+  grid-row-start: 1;
+  grid-row-end: 3;
+  background: #d5e3fb;
+}
+
+.home-zone--c {
+  grid-column: 1;
+  grid-row: 2;
+  background: #d5e3fb;
+}
+
+.home-zone--d {
+  grid-column: 1 / span 2;
+  grid-row: 3;
+  background: #6dfe9c;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-zone-gym-mid {
+  flex: 1;
+}
+
+.home-zone-glow {
+  position: absolute;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  filter: blur(48rpx);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.home-zone-glow--pri {
+  background: #6dfe9c;
+  top: -24rpx;
+  right: -24rpx;
+}
+
+.home-zone-glow--mint {
+  background: #73fbbc;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.25;
+}
+
+.home-zone-name {
+  font-size: 22rpx;
+  font-weight: 900;
+  color: #252f3d;
+  position: relative;
+  z-index: 1;
+}
+
+.home-zone-num {
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #252f3d;
+  position: relative;
+  z-index: 1;
+}
+
+.home-zone-num--pri {
+  color: #006a34;
+}
+
+.home-zone-num--onpc {
+  color: #005f2e;
+}
+
+.home-zone-cap {
+  font-size: 20rpx;
+  font-weight: 600;
+  color: #525c6c;
+  margin-top: 4rpx;
+}
+
+.home-zone-gym-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background: #006a34;
+  border-radius: 24rpx 0 0 24rpx;
+}
+
+.home-zone-bars {
+  display: flex;
+  gap: 8rpx;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+.home-zone-bar {
+  width: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(0, 106, 52, 0.25);
+}
+
+.home-zone-bar--s {
+  height: 24rpx;
+}
+
+.home-zone-bar--m {
+  height: 40rpx;
+  background: #006a34;
+}
+
+.home-legend {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #525c6c;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999rpx;
+  padding: 12rpx 8rpx;
+}
+
+.home-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.home-legend-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+.home-legend-dot--crowded {
+  background: #006a34;
+}
+
+.home-legend-dot--comfort {
+  background: #73fbbc;
+}
+
+.home-legend-dot--free {
+  background: #c2c8d4;
+}
+
+/* Bento */
+.home-bento {
+  margin-top: 32rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24rpx;
+}
+
+.home-bento-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 28rpx;
+  min-height: 200rpx;
+  box-shadow: 0 12rpx 32rpx rgba(37, 47, 61, 0.06);
+  overflow: hidden;
+}
+
+.home-bento-ico {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.home-bento-ico--fire {
+  filter: none;
+}
+
+.home-bento-label {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #525c6c;
+}
+
+.home-bento-value {
+  margin-top: 8rpx;
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #252f3d;
+}
+
+.home-bento-deco {
+  position: absolute;
+  right: -8rpx;
+  bottom: -16rpx;
+  font-size: 120rpx;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* 引导与快捷 */
+.home-panel {
+  margin-top: 28rpx;
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 12rpx 32rpx rgba(37, 47, 61, 0.06);
+}
+
+.home-panel-title {
+  font-size: 32rpx;
+  font-weight: 900;
+  color: #252f3d;
+}
+
+.home-panel-title-sm {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #252f3d;
+}
+
+.home-panel-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #525c6c;
+  line-height: 1.5;
+}
+
+.home-panel-desc-sm {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.home-panel-btn {
+  margin-top: 24rpx;
+}
+
+.home-panel-ghost {
+  width: 200rpx;
+  min-height: 72rpx;
+  flex-shrink: 0;
+}
+
+.home-quick {
+  margin-top: 28rpx;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 8rpx;
+}
+
+.home-quick-item {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #525c6c;
+}
+
+.home-quick-item::after {
+  border: none;
+}
+
+.home-quick-circle {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #006a34 0%, #6dfe9c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  box-shadow: 0 12rpx 32rpx rgba(0, 106, 52, 0.2);
+}
+
+.home-spacer {
+  height: 24rpx;
+}
+
+/* 悬浮条 */
+.home-float {
+  position: fixed;
+  left: 28rpx;
+  right: 28rpx;
+  bottom: 200rpx;
+  z-index: 90;
+}
+
+.home-float-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  background: #1a1c1e;
+  color: #ffffff;
+  border-radius: 28rpx;
+  padding: 24rpx 28rpx;
+  border-left: 8rpx solid #006a34;
+  box-shadow: 0 20rpx 50rpx rgba(0, 0, 0, 0.2);
+}
+
+.home-float-inner--glass {
+  background: rgba(255, 255, 255, 0.88);
+  color: #252f3d;
+  border-left-color: #006a34;
+  backdrop-filter: blur(24px);
+  border: 2rpx solid rgba(109, 119, 136, 0.12);
+}
+
+.home-float-ico {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: #006a34;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.home-float-mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-float-k {
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #939daf;
+  letter-spacing: 0.06em;
+}
+
+.home-float-inner--glass .home-float-k {
+  color: #64748b;
+}
+
+.home-float-t {
+  font-size: 28rpx;
+  font-weight: 900;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-float-t--muted {
+  font-weight: 700;
+  font-size: 26rpx;
+  color: #525c6c;
+}
+
+.home-float-btn {
+  margin: 0;
+  flex-shrink: 0;
+  background: #006a34;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+  padding: 16rpx 28rpx;
+  border-radius: 16rpx;
+  border: none;
+}
+
+.home-float-btn::after {
+  border: none;
+}
+
+.home-float-btn--grad {
+  background: linear-gradient(135deg, #006a34 0%, #6dfe9c 100%);
+  color: #ffffff;
+}

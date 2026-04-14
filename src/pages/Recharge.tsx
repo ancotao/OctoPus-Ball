@@ -22,7 +22,7 @@ export function RechargePage({ onBack }: RechargeProps) {
   };
 
   return (
-    <div className="space-y-8 pb-28">
+    <div className="space-y-8 pb-8">
       <div className="kinetic-gradient rounded-[2.5rem] p-8 text-white">
         <p className="text-[10px] font-black uppercase tracking-widest opacity-80">
           当前余额

@@ -1,0 +1,9 @@
+.page {
+  padding: 24rpx 28rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.list-card {
+  border-radius: 24rpx;
+  box-shadow: 0 12rpx 32rpx rgba(37, 47, 61, 0.06);
+}

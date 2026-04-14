@@ -5,7 +5,7 @@ export const mockPartners: PartnerRequest[] = [
     id: 'partner-001',
     userId: 'user-002',
     userName: '羽球飞人',
-    userAvatar: 'https://images.unsplash.com/photo-1599566150163-29194dcabd9c?w=200&h=200&fit=crop&crop=face',
+    userAvatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop&crop=face',
     userRank: '竞技精英',
     sport: '羽毛球',
     date: '2026-04-04',

@@ -2,6 +2,7 @@
 
 @theme {
   --color-primary: #006a34;
+  --color-on-primary: #cdffd4;
   --color-primary-container: #6dfe9c;
   --color-on-primary-container: #005f2e;
   --color-secondary: #006946;
@@ -18,6 +19,10 @@
   --color-outline-variant: #c2c8d4;
   --color-on-background: #1a1c1e;
   --color-error: #b31b25;
+  --color-secondary-fixed: #73fbbc;
+  --color-primary-dim: #005c2c;
+  --color-tertiary: #006575;
+  --color-tertiary-fixed: #00dcfe;
 
   --font-headline: "Lexend", sans-serif;
   --font-body: "Plus Jakarta Sans", sans-serif;
@@ -66,4 +71,12 @@
 
 .rotate-y-12 {
   transform: rotateY(12deg);
+}
+
+.map-perspective {
+  perspective: 1200px;
+}
+
+.map-surface {
+  transform: rotateX(20deg) rotateZ(-10deg);
 }

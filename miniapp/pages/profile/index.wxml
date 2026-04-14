@@ -1,0 +1,131 @@
+<view class="tab-page profile-page" wx:if="{{session}}">
+  <!-- 会员中心：对齐 member_updated 大绿会员卡 + Bento + 入口列表 -->
+  <view wx:if="{{!isGuest}}" class="member-hero">
+    <view class="member-hero-deco">🎾</view>
+    <view class="member-hero-top">
+      <view class="member-hero-left">
+        <image
+          class="member-hero-avatar"
+          src="{{session.profile.avatar}}"
+          mode="aspectFill"
+        />
+        <view>
+          <view class="member-hero-name">{{session.profile.nickName}}</view>
+          <view class="member-hero-badge">{{session.membership.type}}</view>
+        </view>
+      </view>
+      <view class="member-hero-balance">
+        <text class="member-hero-balance-k">钱包余额</text>
+        <text class="member-hero-balance-v">¥{{session.wallet.balance}}</text>
+      </view>
+    </view>
+    <view class="member-hero-foot">
+      <view class="member-hero-meta">
+        <text>战力 {{session.profile.battlePoints}} · {{rankLabel}}</text>
+      </view>
+      <button class="member-hero-qr" bindtap="showMemberQr">出示会员码</button>
+    </view>
+  </view>
+
+  <view wx:else class="member-guest-card">
+    <view class="member-guest-title">注册后解锁完整权益</view>
+    <view class="member-guest-desc">游客模式下已与会员浏览一致；开卡后可预约、扫码及副卡等功能。</view>
+    <button class="primary-btn member-guest-btn" bindtap="goRecharge">去注册 / 开卡</button>
+  </view>
+
+  <view class="profile-bento">
+    <view class="profile-bento-item">
+      <view class="profile-bento-ico">📖</view>
+      <text class="profile-bento-k">累计学习</text>
+      <view class="profile-bento-num-row">
+        <text class="profile-bento-num">128</text>
+        <text class="profile-bento-unit">小时</text>
+      </view>
+      <view class="profile-bento-bar"><view class="profile-bento-bar-in" style="width: 75%;" /></view>
+    </view>
+    <view class="profile-bento-item">
+      <view class="profile-bento-ico">😊</view>
+      <text class="profile-bento-k">运动打卡</text>
+      <view class="profile-bento-num-row">
+        <text class="profile-bento-num">342</text>
+        <text class="profile-bento-unit">天</text>
+      </view>
+      <text class="profile-bento-hint">人脸识别记录统计</text>
+    </view>
+  </view>
+
+  <view class="profile-stat-row">
+    <view class="profile-stat-cell">
+      <text class="profile-stat-k">当前会员</text>
+      <text class="profile-stat-v">{{session.membership.type}}</text>
+    </view>
+    <view class="profile-stat-cell">
+      <text class="profile-stat-k">教练状态</text>
+      <text class="profile-stat-v">{{coachLabel}}</text>
+    </view>
+  </view>
+
+  <view class="profile-menu">
+    <view class="profile-menu-item" bindtap="goRecharge">
+      <view class="profile-menu-ico profile-menu-ico--pri">💳</view>
+      <view class="profile-menu-txt">
+        <text class="profile-menu-title">充值 / 开通会员</text>
+        <text class="profile-menu-desc">钱包与卡种升级</text>
+      </view>
+      <text class="profile-menu-arrow">›</text>
+    </view>
+    <view class="profile-menu-item" bindtap="goCoachApply">
+      <view class="profile-menu-ico profile-menu-ico--ter">🎓</view>
+      <view class="profile-menu-txt">
+        <text class="profile-menu-title">申请成为教练</text>
+        <text class="profile-menu-desc">提交资料与认证</text>
+      </view>
+      <text class="profile-menu-arrow">›</text>
+    </view>
+    <view class="profile-menu-item" bindtap="goBookings">
+      <view class="profile-menu-ico profile-menu-ico--sec">📅</view>
+      <view class="profile-menu-txt">
+        <text class="profile-menu-title">我的预约</text>
+        <text class="profile-menu-desc">排课与签到</text>
+      </view>
+      <text class="profile-menu-arrow">›</text>
+    </view>
+    <view class="profile-menu-item" bindtap="goHonorWall">
+      <view class="profile-menu-ico profile-menu-ico--sec">🏅</view>
+      <view class="profile-menu-txt">
+        <text class="profile-menu-title">荣誉墙</text>
+        <text class="profile-menu-desc">段位与成就</text>
+      </view>
+      <text class="profile-menu-arrow">›</text>
+    </view>
+    <view class="profile-menu-item" bindtap="goSubCards">
+      <view class="profile-menu-ico profile-menu-ico--sec">👥</view>
+      <view class="profile-menu-txt">
+        <text class="profile-menu-title">副卡管理</text>
+        <text class="profile-menu-desc">家庭共享额度</text>
+      </view>
+      <text class="profile-menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="qr-mask" wx:if="{{showQr}}" catchtap="closeQr">
+    <view class="qr-panel" catchtap="noop">
+      <view class="qr-panel-title">会员入场码</view>
+      <view class="qr-panel-code">{{memberCode}}</view>
+      <view class="qr-panel-hint">向闸机或前台出示；截图无效请以实时页面为准。</view>
+      <button class="primary-btn qr-panel-btn" bindtap="closeQr">知道了</button>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="bottom-nav__item {{item.active ? 'bottom-nav__item--active' : ''}}"
+        data-url="{{item.url}}"
+        bindtap="handleTabTap"
+      >
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+</view>

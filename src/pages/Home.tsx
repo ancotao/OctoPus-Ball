@@ -1,17 +1,7 @@
 import { Fragment, useState, useEffect, useMemo } from 'react';
-import { motion } from 'motion/react';
-import {
-  Trophy,
-  Flame,
-  Timer,
-  ChevronRight,
-  MapPin,
-  CheckCircle2,
-  Wallet,
-  ScanLine,
-  CreditCard,
-} from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 import type { Booking, PageId, VenueZone } from '../types';
+import { RANK_TIERS } from '../types';
 import { Modal } from '../components/Modal';
 import { CoachCard } from '../components/CoachCard';
 import { useApp } from '../store/app-context';
@@ -20,6 +10,7 @@ import { mockVenueZones, HOME_ANNOUNCEMENTS, mockCoaches } from '../data';
 
 interface HomeProps {
   onNavigate: (page: PageId) => void;
+  onSelectCoach: (coachId: string) => void;
 }
 
 function getNextUpcomingBooking(bookings: Booking[]): Booking | undefined {
@@ -35,14 +26,37 @@ function getNextUpcomingBooking(bookings: Booking[]): Booking | undefined {
   return upcoming[0]?.b;
 }
 
-function statusHeatClass(status: VenueZone['status']) {
-  if (status === 'free') return 'border-emerald-400/40 bg-emerald-500/10';
-  if (status === 'moderate') return 'border-amber-400/40 bg-amber-500/10';
-  return 'border-red-400/40 bg-red-500/10';
+function zoneHeatBg(status: VenueZone['status']) {
+  if (status === 'free') return 'bg-surface-container-high';
+  if (status === 'moderate') return 'bg-primary/5';
+  return 'bg-primary-container';
 }
 
-export const Home = ({ onNavigate }: HomeProps) => {
-  const { dispatch, state } = useApp();
+function zoneHeatGlow(status: VenueZone['status']) {
+  if (status === 'free') return 'bg-outline-variant';
+  if (status === 'moderate') return 'bg-secondary-fixed';
+  return 'bg-primary';
+}
+
+function zoneTextColor(status: VenueZone['status']) {
+  if (status === 'busy') return 'text-on-primary-container';
+  return 'text-on-background';
+}
+
+function zoneCapacityLabel(zone: VenueZone) {
+  const pct = Math.round((zone.currentCount / zone.capacity) * 100);
+  if (zone.status === 'free') return `空闲 ${zone.capacity - zone.currentCount} 场地`;
+  return `满载率 ${pct}%`;
+}
+
+const QUICK_ACTIONS = [
+  { icon: 'account_balance_wallet', label: '充值', page: 'recharge' as PageId },
+  { icon: 'qr_code_scanner', label: '扫码进场', page: 'checkin' as PageId },
+  { icon: 'card_membership', label: '月卡购买', page: 'recharge' as PageId },
+] as const;
+
+export const Home = ({ onNavigate, onSelectCoach }: HomeProps) => {
+  const { state } = useApp();
   const { showToast } = useToast();
   const { user, activeBookings } = state;
 
@@ -50,9 +64,18 @@ export const Home = ({ onNavigate }: HomeProps) => {
   const [courseStatus, setCourseStatus] = useState<'active' | 'none'>('active');
   const [zoneModal, setZoneModal] = useState<VenueZone | null>(null);
 
+  const isGuestUser = user.cardType === '游客';
+  /** 游客与体验卡用户显示轻量注册/开卡引导；正式卡种不展示 */
+  const showRegisterStrip = isGuestUser || user.cardType === '体验卡';
+
   const totalPeople = useMemo(
     () => mockVenueZones.reduce((s, z) => s + z.currentCount, 0),
     [],
+  );
+
+  const currentRankTier = useMemo(
+    () => RANK_TIERS.find((t) => t.rank === user.rank),
+    [user.rank],
   );
 
   const nextBooking = useMemo(
@@ -86,8 +109,7 @@ export const Home = ({ onNavigate }: HomeProps) => {
   const openCoachById = (coachId: string) => {
     const coach = mockCoaches.find((x) => x.id === coachId);
     if (coach) {
-      dispatch({ type: 'SELECT_COACH', coach });
-      dispatch({ type: 'NAVIGATE_TO', page: 'coach-profile' });
+      onSelectCoach(coach.id);
       setZoneModal(null);
     }
   };
@@ -95,161 +117,197 @@ export const Home = ({ onNavigate }: HomeProps) => {
   const zonesPreview = mockVenueZones.slice(0, 6);
 
   return (
-    <div className="space-y-6 pb-24">
-      <div className="bg-primary/5 border border-primary/10 rounded-2xl p-3 overflow-hidden">
-        <div className="marquee gap-8">
-          {[...HOME_ANNOUNCEMENTS, ...HOME_ANNOUNCEMENTS].map((text, i) => (
-            <span
-              key={`${text}-${i}`}
-              className="text-xs font-bold text-primary flex items-center gap-2 whitespace-nowrap"
-            >
-              <Trophy size={14} /> {text}
+    <div className="space-y-6">
+      {/* ── Scrolling Bulletin Bar ── */}
+      <section className="bg-surface-container-lowest rounded-xl overflow-hidden py-3 px-1">
+        <div className="flex items-center gap-3">
+          <div className="bg-primary px-3 py-1 rounded-lg shrink-0">
+            <span className="text-[10px] font-headline font-bold text-on-primary tracking-widest uppercase">
+              Live News
             </span>
-          ))}
+          </div>
+          <div className="overflow-hidden relative flex-1">
+            <div className="marquee flex gap-8 items-center text-sm font-semibold text-on-surface-variant">
+              {[...HOME_ANNOUNCEMENTS, ...HOME_ANNOUNCEMENTS].map((text, i) => (
+                <span key={`${text}-${i}`} className="flex items-center gap-2 whitespace-nowrap">
+                  <span className="text-primary">●</span> {text}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
 
+      {/* ── Live Venue Heatmap（与 home_updated 顺序一致：热力图在 Bento 前）── */}
       <section className="space-y-4">
         <div className="flex justify-between items-end">
           <div>
-            <h2 className="text-2xl font-black font-headline tracking-tight">场馆实时热力</h2>
-            <p className="text-primary font-bold text-sm">当前总人数: {totalPeople} 人</p>
+            <h2 className="text-2xl font-black font-headline tracking-tight text-on-background">
+              场馆实时热力图
+            </h2>
+            <p className="text-primary font-bold text-sm">当前店内: {totalPeople} 人</p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('venue-map')}
             className="text-primary text-sm font-bold flex items-center gap-1"
           >
-            查看地图 <ChevronRight size={16} />
+            全部视角
+            <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
           </button>
         </div>
 
-        <div className="bg-surface-container-low rounded-[2.5rem] p-5 min-h-[280px] relative shadow-inner">
-          <div className="grid grid-cols-2 gap-3 h-full">
-            {zonesPreview.map((zone) => (
-              <button
-                key={zone.id}
-                type="button"
-                onClick={() => setZoneModal(zone)}
-                className={`rounded-3xl p-4 flex flex-col justify-between text-left border-2 active:scale-[0.98] transition-transform ${statusHeatClass(zone.status)}`}
-              >
-                <span className="text-xs font-black font-headline">{zone.name}</span>
-                <div>
-                  <span className="text-2xl font-black text-on-background">
-                    {zone.currentCount}
-                  </span>
-                  <span className="text-[10px] text-on-surface-variant font-bold block">
-                    / {zone.capacity} 容量
-                  </span>
-                </div>
-              </button>
-            ))}
+        <div className="relative bg-surface-container-low rounded-[2rem] p-4 h-[380px] overflow-hidden flex flex-col gap-4">
+          <div className="relative flex-1 min-h-0 bg-surface-container-lowest rounded-[1.5rem] p-4 grid grid-cols-2 auto-rows-fr gap-3">
+            {zonesPreview.map((zone, idx) => {
+              const isWide = idx === zonesPreview.length - 1 && zonesPreview.length % 2 === 1;
+              return (
+                <button
+                  key={zone.id}
+                  type="button"
+                  onClick={() => setZoneModal(zone)}
+                  className={`${zoneHeatBg(zone.status)} rounded-2xl p-3 relative flex flex-col justify-between overflow-hidden text-left min-h-[90px] active:scale-[0.97] transition-transform ${isWide ? 'col-span-2' : ''}`}
+                >
+                  <div className="absolute inset-0 opacity-15 pointer-events-none">
+                    <div className={`w-24 h-24 ${zoneHeatGlow(zone.status)} rounded-full blur-3xl -top-4 -right-4 absolute`} />
+                  </div>
+                  <span className="text-xs font-black font-headline relative">{zone.name}</span>
+                  <div className="relative">
+                    <span className={`text-xl font-black ${zoneTextColor(zone.status)}`}>
+                      {zone.currentCount}
+                    </span>
+                    <span className="text-[10px] text-on-surface-variant block">
+                      {zoneCapacityLabel(zone)}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Legend */}
+          <div className="flex justify-around text-[10px] font-bold text-on-surface-variant bg-surface-container-lowest/50 backdrop-blur-md rounded-full py-2 shrink-0">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-primary" /> 极度拥挤
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-secondary-fixed" /> 舒适
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-outline-variant" /> 空闲
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="flex gap-3 justify-center">
-        <button
-          type="button"
-          onClick={() => onNavigate('recharge')}
-          className="flex flex-col items-center gap-2 kinetic-gradient text-white rounded-3xl px-6 py-4 shadow-lg shadow-primary/20 active:scale-95 transition-transform min-w-[88px]"
-        >
-          <Wallet size={22} />
-          <span className="text-[10px] font-black">充值</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('checkin')}
-          className="flex flex-col items-center gap-2 bg-white border border-outline/10 rounded-3xl px-6 py-4 shadow-sm active:scale-95 transition-transform min-w-[88px]"
-        >
-          <ScanLine size={22} className="text-primary" />
-          <span className="text-[10px] font-black text-on-surface">扫码进场</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('recharge')}
-          className="flex flex-col items-center gap-2 bg-white border border-outline/10 rounded-3xl px-6 py-4 shadow-sm active:scale-95 transition-transform min-w-[88px]"
-        >
-          <CreditCard size={22} className="text-primary" />
-          <span className="text-[10px] font-black text-on-surface">月卡/年卡</span>
-        </button>
-      </section>
-
+      {/* ── Bento Stats Cards ── */}
       <section className="grid grid-cols-2 gap-4">
         <button
           type="button"
           onClick={() => onNavigate('honor-wall')}
-          className="bg-white rounded-[2rem] p-6 flex flex-col justify-between min-h-[150px] shadow-sm border border-outline/5 active:scale-95 transition-transform text-left"
+          className="bg-surface-container-lowest rounded-3xl p-5 flex flex-col justify-between min-h-[140px] relative overflow-hidden active:scale-[0.97] transition-transform text-left"
+          style={{ boxShadow: '0 12px 32px rgba(37, 47, 61, 0.06)' }}
         >
-          <Trophy className="text-primary" size={36} />
+          <span className="material-symbols-outlined text-primary text-3xl">emoji_events</span>
           <div>
-            <p className="text-xs font-bold text-on-surface-variant">当前段位</p>
+            <p className="text-xs font-bold text-on-surface-variant">我的段位</p>
             <p className="text-xl font-black font-headline">{user.rank}</p>
-            <p className="text-[10px] text-primary font-bold mt-1">
-              战力 {user.battlePoints}
+            <p className="text-[10px] text-primary font-bold mt-0.5">
+              {currentRankTier?.tier} · 战力 {user.battlePoints}
             </p>
           </div>
+          <div className="absolute -right-4 -bottom-4 opacity-[0.08] pointer-events-none">
+            <span
+              className="material-symbols-outlined text-8xl"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              stars
+            </span>
+          </div>
         </button>
-        <div className="bg-white rounded-[2rem] p-6 flex flex-col justify-between min-h-[150px] shadow-sm border border-outline/5">
-          <Flame className="text-orange-500" size={36} />
+
+        <div
+          className="bg-surface-container-lowest rounded-3xl p-5 flex flex-col justify-between min-h-[140px] relative overflow-hidden"
+          style={{ boxShadow: '0 12px 32px rgba(37, 47, 61, 0.06)' }}
+        >
+          <span className="material-symbols-outlined text-tertiary text-3xl">local_fire_department</span>
           <div>
             <p className="text-xs font-bold text-on-surface-variant">今日消耗</p>
             <p className="text-xl font-black font-headline">842 kcal</p>
           </div>
+          <div className="absolute -right-4 -bottom-4 opacity-[0.08] pointer-events-none">
+            <span
+              className="material-symbols-outlined text-8xl"
+              style={{ fontVariationSettings: "'FILL' 1" }}
+            >
+              fitness_center
+            </span>
+          </div>
         </div>
       </section>
 
-      {nextBooking && (
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          className="bg-surface-container-high rounded-[2rem] p-5 border border-outline/10 flex items-center justify-between gap-3"
-        >
-          <div className="min-w-0">
-            <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">
-              我的预约
-            </p>
-            <p className="font-black font-headline truncate">
-              {nextBooking.sport} · {nextBooking.coachName}
-            </p>
-            <p className="text-xs text-primary font-bold mt-1">
-              {nextBooking.date} {nextBooking.startTime} 开始 · 还剩 {countdown}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('booking-history')}
-            className="shrink-0 text-primary text-xs font-black"
+      {/* ── 轻量注册引导：游客与体验卡；对齐 stitch 主内容后再放引导区 ── */}
+      <AnimatePresence>
+        {showRegisterStrip && (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="bg-surface-container-lowest rounded-3xl p-5 space-y-4"
+            style={{ boxShadow: '0 12px 32px rgba(37, 47, 61, 0.06)' }}
           >
-            详情
-          </button>
-        </motion.div>
-      )}
+            <div>
+              <p className="text-base font-black font-headline text-on-background">
+                {isGuestUser ? '注册成为会员' : '升级正式会员'}
+              </p>
+              <p className="text-xs text-on-surface-variant font-medium mt-1">
+                {isGuestUser
+                  ? '当前为游客模式：首页、教练等内容已与会员一致可浏览。注册后可领体验卡并解锁预约、扫码进场等完整权益。'
+                  : '开通计时/月卡/年卡，解锁预约教练、扫码进场等完整权益。'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('recharge')}
+              className="w-full kinetic-gradient text-white py-4 rounded-2xl font-black text-sm shadow-lg shadow-primary/25 active:scale-[0.98] transition-transform"
+            >
+              {isGuestUser ? '去注册 / 开卡' : '去开通会员'}
+            </button>
+          </motion.section>
+        )}
+      </AnimatePresence>
 
-      {!nextBooking && (
-        <div className="bg-white/80 rounded-[2rem] p-5 border border-dashed border-outline/20 text-center">
-          <p className="text-sm font-bold text-on-surface-variant mb-3">
-            今天还没有安排，去约一场？
-          </p>
+      {/* ── Quick Actions Row ── */}
+      <section className="flex justify-around px-2">
+        {QUICK_ACTIONS.map((action) => (
           <button
+            key={action.label}
             type="button"
-            onClick={() => onNavigate('coach')}
-            className="kinetic-gradient text-white px-6 py-3 rounded-2xl text-sm font-black active:scale-95 transition-transform"
+            onClick={() => onNavigate(action.page)}
+            className="flex flex-col items-center gap-2 active:scale-90 transition-transform"
           >
-            去找教练
+            <div className="w-14 h-14 kinetic-gradient rounded-full flex items-center justify-center text-white shadow-lg shadow-primary/20">
+              <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+                {action.icon}
+              </span>
+            </div>
+            <span className="text-[11px] font-bold text-on-surface-variant">{action.label}</span>
           </button>
-        </div>
-      )}
+        ))}
+      </section>
 
+      {/* ── In-Progress Course Banner ── */}
       {courseStatus === 'active' && (
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="bg-on-background text-white rounded-[2rem] p-5 shadow-2xl flex items-center justify-between border-l-[6px] border-primary"
+          className="bg-on-background text-white rounded-3xl p-5 shadow-2xl flex items-center justify-between border-l-4 border-primary"
         >
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
-              <Timer size={28} />
+            <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
+              <span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>
+                timer
+              </span>
             </div>
             <div>
               <h4 className="text-[10px] font-bold text-outline-variant uppercase tracking-[0.2em]">
@@ -262,14 +320,14 @@ export const Home = ({ onNavigate }: HomeProps) => {
             <button
               type="button"
               onClick={() => onNavigate('checkin')}
-              className="bg-white/10 text-white px-4 py-3 rounded-2xl text-xs font-black active:scale-90 transition-transform"
+              className="bg-white/10 text-white px-4 py-2.5 rounded-xl text-xs font-black active:scale-90 transition-transform"
             >
               详情
             </button>
             <button
               type="button"
               onClick={() => setIsFinishModalOpen(true)}
-              className="bg-primary text-white px-4 py-3 rounded-2xl text-xs font-black active:scale-90 transition-transform"
+              className="bg-primary text-white px-4 py-2.5 rounded-xl text-xs font-black active:scale-90 transition-transform"
             >
               结课
             </button>
@@ -277,6 +335,70 @@ export const Home = ({ onNavigate }: HomeProps) => {
         </motion.div>
       )}
 
+      {/* ── Floating Booking Bar ── */}
+      <div className="fixed bottom-28 left-4 right-4 z-40">
+        {nextBooking ? (
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="bg-on-background text-white rounded-3xl p-4 flex items-center justify-between border-l-4 border-primary"
+            style={{ boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-white" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  timer
+                </span>
+              </div>
+              <div className="min-w-0">
+                <h4 className="text-[10px] font-bold text-outline-variant uppercase tracking-widest">
+                  我的预约
+                </h4>
+                <p className="font-black font-headline truncate">
+                  {nextBooking.sport} · {nextBooking.coachName}
+                </p>
+                <p className="text-xs text-primary-container font-bold mt-0.5">
+                  {nextBooking.date} {nextBooking.startTime} · {countdown || '即将开始'}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('booking-history')}
+              className="shrink-0 bg-primary text-white px-4 py-2 rounded-xl text-sm font-bold active:scale-90 transition-transform"
+            >
+              详情
+            </button>
+          </motion.div>
+        ) : (
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="glass-panel rounded-3xl p-4 flex items-center justify-between border border-outline/10"
+            style={{ boxShadow: '0 12px 32px rgba(37, 47, 61, 0.06)' }}
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-surface-container rounded-xl flex items-center justify-center">
+                <span className="material-symbols-outlined text-on-surface-variant text-xl">
+                  event_available
+                </span>
+              </div>
+              <p className="text-sm font-bold text-on-surface-variant">
+                今天还没安排，去约一场？
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('coach')}
+              className="shrink-0 kinetic-gradient text-white px-5 py-2.5 rounded-xl text-sm font-black active:scale-90 transition-transform"
+            >
+              去找教练
+            </button>
+          </motion.div>
+        )}
+      </div>
+
+      {/* ── Zone Coach Modal ── */}
       <Modal
         isOpen={!!zoneModal}
         onClose={() => setZoneModal(null)}
@@ -307,14 +429,17 @@ export const Home = ({ onNavigate }: HomeProps) => {
         )}
       </Modal>
 
+      {/* ── Finish Course Modal ── */}
       <Modal
         isOpen={isFinishModalOpen}
         onClose={() => setIsFinishModalOpen(false)}
         title="确认结束课程"
       >
         <div className="space-y-8 text-center">
-          <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto text-primary">
-            <CheckCircle2 size={48} />
+          <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
+            <span className="material-symbols-outlined text-primary text-5xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+              check_circle
+            </span>
           </div>
           <div className="space-y-2">
             <p className="text-lg font-black font-headline">本次课程时长 1.5 小时</p>

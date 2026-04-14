@@ -1,106 +1,179 @@
 import { motion } from 'motion/react';
-import { MapPin, Users, Star, ArrowRight, X } from 'lucide-react';
 import type { Coach } from '../types';
 import { mockVenueZones } from '../data';
+
+const MAP_IMAGE_URL =
+  'https://lh3.googleusercontent.com/aida-public/AB6AXuAmfypVI0T91JxBJhVAMXUsftlOClqPPZsR54K_3bJT0pZ1PBOgZ1GjwDUYvknm9esRO4cw77HWR8hAYctGeltR3v6DFlkJDdkFZsmhU3HzFm_nLcvX3Z-Z1JzcFHojku2KVSWl7LcM7vyx3gkBX9S170DagIYWScyoV5KnDCTEs2m6xWAeWARZ253Q4QwwSoITnYlZECHNca-d6D2q4LRLcTDdr2Lob0Jin7B0SOGiJDpkVrRTC97fJPaUcW4Mqy_Tuga0qsJCX3Q';
 
 interface VenueMapProps {
   coaches: Coach[];
   onSelectCoach: (coach: Coach) => void;
-  onBack: () => void;
 }
 
-export const VenueMap = ({ coaches, onSelectCoach, onBack }: VenueMapProps) => {
+export const VenueMap = ({ coaches, onSelectCoach }: VenueMapProps) => {
   const totalInVenue = mockVenueZones.reduce((s, z) => s + z.currentCount, 0);
+  const list = coaches.slice(0, 6);
+  const badge = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 
   return (
-    <div className="relative h-full w-full bg-surface-container-low overflow-hidden">
-      {/* 2D/3D 场馆图纸 */}
-      <div className="absolute inset-0 flex items-center justify-center p-6 pb-40">
-        <div className="w-full aspect-[3/4] bg-white rounded-[3rem] shadow-2xl border-4 border-primary/10 relative overflow-hidden perspective-1000">
-          <div className="absolute inset-0 rotate-y-12 scale-110 origin-center transition-transform duration-1000">
-            {/* 篮球区 */}
-            <motion.div 
-              whileTap={{ scale: 0.95 }}
-              className="absolute top-[10%] left-[10%] w-[35%] h-[25%] bg-primary/20 border-2 border-primary/40 rounded-2xl flex items-center justify-center cursor-pointer"
-            >
-              <span className="text-[10px] font-black text-primary uppercase">篮球 A 区</span>
-            </motion.div>
-            {/* 羽毛球 */}
-            <motion.div 
-              whileTap={{ scale: 0.95 }}
-              className="absolute top-[10%] right-[10%] w-[40%] h-[40%] bg-orange-100 border-2 border-orange-200 rounded-2xl flex items-center justify-center cursor-pointer"
-            >
-              <span className="text-[10px] font-black text-orange-600 uppercase">羽毛球馆</span>
-            </motion.div>
-            {/* 网球 */}
-            <motion.div 
-              whileTap={{ scale: 0.95 }}
-              className="absolute bottom-[15%] left-[10%] w-[50%] h-[30%] bg-blue-100 border-2 border-blue-200 rounded-2xl flex items-center justify-center cursor-pointer"
-            >
-              <span className="text-[10px] font-black text-blue-600 uppercase">网球中心</span>
-            </motion.div>
-            {/* 高尔夫 */}
-            <motion.div 
-              whileTap={{ scale: 0.95 }}
-              className="absolute bottom-[10%] right-[10%] w-[25%] h-[25%] bg-emerald-100 border-2 border-emerald-200 rounded-2xl flex items-center justify-center cursor-pointer"
-            >
-              <span className="text-[10px] font-black text-emerald-600 uppercase">高尔夫</span>
-            </motion.div>
-          </div>
-          
-          {/* 装饰网格 */}
-          <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
-        </div>
-      </div>
-
-      {/* 底部半屏弹出：在岗教练列表 */}
-      <motion.div 
-        initial={{ y: '100%' }}
-        animate={{ y: 0 }}
-        className="absolute bottom-0 left-0 w-full bg-white rounded-t-[3rem] shadow-[0_-20px_60px_rgba(0,0,0,0.1)] p-8 pt-10 z-50"
-      >
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 w-12 h-1.5 bg-surface-container rounded-full"></div>
-        
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h3 className="text-2xl font-black font-headline">全馆在岗教练</h3>
-            <p className="text-on-surface-variant text-xs font-bold flex items-center gap-1 mt-1">
-              <Users size={14} className="text-primary" /> 场内约 {totalInVenue} 人 · 以下教练可预约
-            </p>
-          </div>
-          <button onClick={onBack} className="p-3 bg-surface-container rounded-full active:scale-90 transition-transform">
-            <X size={20} />
-          </button>
-        </div>
-
-        <div className="space-y-4 max-h-[40vh] overflow-y-auto no-scrollbar">
-          {coaches.slice(0, 4).map((coach) => (
-            <div 
-              key={coach.id} 
-              onClick={() => onSelectCoach(coach)}
-              className="bg-surface-container-low p-4 rounded-3xl flex items-center justify-between group active:scale-[0.98] transition-transform"
-            >
-              <div className="flex items-center gap-4">
-                <img src={coach.avatar} alt={coach.name} className="w-14 h-14 rounded-2xl object-cover shadow-sm" referrerPolicy="no-referrer" loading="lazy" />
-                <div>
-                  <h4 className="font-black text-lg">{coach.name}</h4>
-                  <div className="flex items-center gap-2">
-                    <Star size={12} className="text-yellow-400" fill="currentColor" />
-                    <span className="text-xs font-bold text-on-surface-variant">{coach.rating} ({coach.reviewsCount} 评价)</span>
-                  </div>
+    <div className="relative -mx-4 flex min-h-[calc(100dvh-8rem)] w-[calc(100%+2rem)] flex-col overflow-hidden bg-surface-container-low">
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden pt-2">
+        <div className="map-perspective absolute inset-0 flex items-center justify-center">
+          <div className="map-surface relative h-[120%] w-[120%] transition-transform duration-700 ease-out">
+            <img
+              src={MAP_IMAGE_URL}
+              alt="场馆地图"
+              className="h-full w-full object-cover opacity-80 mix-blend-multiply grayscale-[20%]"
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute left-[30%] top-[20%]">
+              <div className="flex flex-col items-center">
+                <div className="rounded-xl border-2 border-transparent bg-surface-container-lowest p-3 shadow-lg transition-all hover:border-primary">
+                  <span className="material-symbols-outlined text-3xl text-primary">sports_tennis</span>
                 </div>
+                <div className="mt-2 rounded-full bg-primary px-3 py-1 text-xs font-bold text-on-primary">网球区</div>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="text-[10px] font-black text-primary uppercase tracking-widest">在岗中</p>
-                  <p className="text-xs font-bold text-on-surface-variant">¥{coach.price}/h</p>
+            </div>
+            <div className="absolute left-[55%] top-[45%]">
+              <div className="flex flex-col items-center">
+                <div className="scale-110 animate-pulse cursor-pointer rounded-2xl border-4 border-primary-container bg-primary p-4 shadow-[0_0_40px_rgba(0,106,52,0.4)]">
+                  <span className="material-symbols-outlined text-4xl text-on-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
+                    sports_basketball
+                  </span>
                 </div>
-                <div className="w-10 h-10 bg-primary text-white rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform">
-                  <ArrowRight size={20} />
+                <div className="mt-2 flex items-center gap-2 rounded-full bg-on-background px-4 py-1.5 text-sm font-black text-surface">
+                  <span className="h-2 w-2 rounded-full bg-primary-container" />
+                  篮球竞技区
+                </div>
+                <div className="absolute -top-12 flex flex-col items-center">
+                  <div className="flex items-center gap-2 whitespace-nowrap rounded-xl bg-surface-container-lowest px-4 py-2 text-[10px] font-bold text-primary shadow-xl">
+                    <span className="material-symbols-outlined text-sm">visibility</span>5 位教练在岗
+                  </div>
+                  <div className="h-4 w-0.5 bg-primary" />
                 </div>
               </div>
             </div>
+            <div className="absolute left-[75%] top-[30%]">
+              <div className="flex flex-col items-center opacity-80">
+                <div className="rounded-xl bg-surface-container-lowest p-3 shadow-lg transition-opacity hover:opacity-100">
+                  <span className="material-symbols-outlined text-3xl text-secondary">golf_course</span>
+                </div>
+                <div className="mt-2 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-on-secondary">高尔夫练习场</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="absolute right-4 top-20 z-20 flex flex-col gap-3">
+          {(['layers', 'my_location'] as const).map((icon) => (
+            <button
+              key={icon}
+              type="button"
+              className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl text-on-background shadow-sm transition-transform hover:scale-105"
+            >
+              <span className="material-symbols-outlined">{icon}</span>
+            </button>
           ))}
+          <div className="my-1 h-px bg-outline-variant/20" />
+          {(['add', 'remove'] as const).map((icon) => (
+            <button
+              key={icon}
+              type="button"
+              className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl text-on-background shadow-sm transition-transform hover:scale-105"
+            >
+              <span className="material-symbols-outlined">{icon}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <motion.div
+        initial={{ y: '100%' }}
+        animate={{ y: 0 }}
+        transition={{ type: 'spring', damping: 28, stiffness: 260 }}
+        className="relative z-40 w-full rounded-t-[40px] bg-surface-container-lowest shadow-[0_-20px_50px_rgba(0,0,0,0.1)]"
+      >
+        <div className="px-5 pb-8 pt-2 md:px-6">
+          <div className="mb-6 flex justify-center">
+            <div className="h-1.5 w-12 rounded-full bg-outline-variant/30" />
+          </div>
+          <div className="mb-6 flex items-start justify-between gap-3">
+            <div>
+              <h2 className="flex items-center gap-2 font-headline text-2xl font-black text-on-background">
+                <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  groups
+                </span>
+                正在岗位的教练
+              </h2>
+              <p className="mt-1 text-sm font-medium text-on-surface-variant">
+                场内约 {totalInVenue} 人 · 以下教练可预约
+              </p>
+            </div>
+            <div className="flex items-center gap-2 rounded-full bg-surface-container-low px-4 py-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              <span className="text-xs font-bold text-on-surface">实时监控</span>
+            </div>
+          </div>
+
+          <div className="max-h-[42vh] space-y-4 overflow-y-auto no-scrollbar pr-1">
+            {list.map((coach, i) => (
+              <div
+                key={coach.id}
+                className="group flex flex-col gap-4 rounded-[24px] border border-transparent bg-surface p-5 transition-all hover:border-primary-container"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="relative h-16 w-16 shrink-0">
+                    <img
+                      src={coach.avatar}
+                      alt={coach.name}
+                      className="h-full w-full rounded-2xl object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+                      referrerPolicy="no-referrer"
+                      loading="lazy"
+                    />
+                    <div className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-primary">
+                      <span className="text-[10px] font-bold text-on-primary">{badge[i % badge.length]}</span>
+                    </div>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="truncate font-black text-lg text-on-background">{coach.name}</h3>
+                      <span className="shrink-0 rounded-full bg-primary-container px-2 py-0.5 text-xs font-bold text-on-primary-container">
+                        在岗
+                      </span>
+                    </div>
+                    <div className="mt-1 flex items-center gap-1 text-on-surface-variant">
+                      <span className="material-symbols-outlined text-sm text-yellow-500" style={{ fontVariationSettings: "'FILL' 1" }}>
+                        star
+                      </span>
+                      <span className="text-xs font-bold">
+                        {coach.rating} ({coach.reviewsCount}+ 评价)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                {coach.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {coach.tags.slice(0, 3).map((t) => (
+                      <span key={t} className="rounded-md bg-surface-container-high px-2 py-1 text-[10px] font-bold">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onSelectCoach(coach)}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-black text-on-primary transition-all hover:scale-[1.02] active:scale-95"
+                >
+                  立即预约
+                  <span className="material-symbols-outlined text-sm">arrow_forward_ios</span>
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       </motion.div>
     </div>

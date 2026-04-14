@@ -36,7 +36,7 @@ export function SubCardManagePage() {
   };
 
   return (
-    <div className="space-y-6 pb-28">
+    <div className="space-y-6 pb-8">
       <p className="text-sm text-on-surface-variant font-medium">
         主卡最多绑定 3 张副卡，消费计入主卡余额，可为每张卡单独设置月度上限。
       </p>

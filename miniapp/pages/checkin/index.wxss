@@ -1,0 +1,136 @@
+.checkin-page {
+  padding-top: 16rpx;
+}
+
+.checkin-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.checkin-metric {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 24rpx rgba(37, 47, 61, 0.06);
+}
+
+.checkin-metric-k {
+  font-size: 26rpx;
+  color: #525c6c;
+  font-weight: 500;
+}
+
+.checkin-metric-v {
+  margin-top: 12rpx;
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.checkin-metric-v--pri {
+  color: #006a34;
+}
+
+.checkin-num {
+  font-size: 48rpx;
+  font-weight: 900;
+  color: #252f3d;
+}
+
+.checkin-metric-v--pri .checkin-num {
+  color: #006a34;
+}
+
+.checkin-unit {
+  font-size: 24rpx;
+  color: #525c6c;
+}
+
+.checkin-qr-card {
+  position: relative;
+  margin-top: 32rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 48rpx 32rpx;
+  overflow: hidden;
+  box-shadow: 0 12rpx 32rpx rgba(37, 47, 61, 0.08);
+}
+
+.checkin-qr-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: radial-gradient(#006a34 1px, transparent 1px);
+  background-size: 20rpx 20rpx;
+}
+
+.checkin-qr-box {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  width: 360rpx;
+  height: 360rpx;
+  background: #f8fafc;
+  border-radius: 20rpx;
+  border: 2rpx solid rgba(0, 106, 52, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+}
+
+.checkin-qr-icon {
+  font-size: 120rpx;
+  color: #006a34;
+  opacity: 0.35;
+  line-height: 1;
+}
+
+.checkin-qr-hint {
+  font-size: 24rpx;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.checkin-qr-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 32rpx;
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: 900;
+  color: #252f3d;
+}
+
+.checkin-qr-desc {
+  position: relative;
+  z-index: 1;
+  margin-top: 16rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #525c6c;
+  line-height: 1.55;
+  padding: 0 16rpx;
+}
+
+.checkin-panel {
+  margin-top: 32rpx;
+  background: #eaf1ff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+}
+
+.checkin-panel-h {
+  font-size: 30rpx;
+  font-weight: 900;
+  color: #252f3d;
+}
+
+.checkin-panel-desc {
+  margin: 12rpx 0 24rpx;
+  font-size: 24rpx;
+  color: #64748b;
+  line-height: 1.5;
+}

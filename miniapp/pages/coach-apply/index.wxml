@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="panel-card">
+    <view class="section-title">教练入驻申请</view>
+    <view class="section-subtitle">填写资料后进入审核，当前原型默认自动审批通过</view>
+
+    <view class="label" style="margin-top: 24rpx;">擅长球种</view>
+    <input class="input" value="{{sports}}" bindinput="onSportsInput" />
+
+    <view class="label" style="margin-top: 24rpx;">个人简历</view>
+    <textarea class="textarea" value="{{resume}}" bindinput="onResumeInput"></textarea>
+
+    <view class="label" style="margin-top: 24rpx;">资质证书</view>
+    <input class="input" value="{{certificates}}" bindinput="onCertificatesInput" />
+
+    <button class="primary-btn" style="margin-top: 32rpx;" bindtap="submitApplication">提交申请</button>
+  </view>
+</view>

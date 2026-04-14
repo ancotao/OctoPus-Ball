@@ -43,7 +43,10 @@ export async function publishMoment(data: {
   images: string[];
   tags: string[];
   type: MomentType;
+  /** 空字符串表示不展示位置 */
+  location?: string;
 }): Promise<Moment> {
+  const loc = data.location?.trim();
   const newMoment: Moment = {
     id: `moment-${Date.now()}`,
     userId: mockUser.id,
@@ -57,7 +60,7 @@ export async function publishMoment(data: {
     likes: 0,
     commentCount: 0,
     isLiked: false,
-    location: '章鱼波波运动中心',
+    ...(loc ? { location: loc } : {}),
     createdAt: new Date().toISOString(),
   };
 

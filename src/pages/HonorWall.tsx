@@ -13,10 +13,9 @@ type HonorPerk = {
 import { Modal } from '../components/Modal';
 
 interface HonorWallProps {
-  onBack: () => void;
 }
 
-export const HonorWall = ({ onBack }: HonorWallProps) => {
+export const HonorWall = (_props: HonorWallProps) => {
   const [selectedPerk, setSelectedPerk] = useState<HonorPerk | null>(null);
 
   const ranks = [
@@ -34,7 +33,7 @@ export const HonorWall = ({ onBack }: HonorWallProps) => {
   ];
 
   return (
-    <div className="space-y-10 pb-24">
+    <div className="space-y-10 pb-8">
       {/* 视觉中心：3D 动态勋章 */}
       <div className="flex flex-col items-center py-10">
         <div className="relative w-64 h-64 flex items-center justify-center perspective-1000">

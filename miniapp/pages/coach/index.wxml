@@ -1,0 +1,81 @@
+<view class="tab-page coach-page">
+  <view class="coach-filters">
+    <scroll-view class="coach-chips" scroll-x enable-flex>
+      <view
+        wx:for="{{sports}}"
+        wx:key="*this"
+        class="coach-chip {{activeSport === item ? 'coach-chip--on' : ''}}"
+        data-sport="{{item}}"
+        bindtap="selectSport"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+    <view class="coach-filter-row">
+      <view class="coach-filter-cell">
+        <text class="coach-filter-k">教练等级</text>
+        <text class="coach-filter-v">王者 ›</text>
+      </view>
+      <view class="coach-filter-cell">
+        <text class="coach-filter-k">价格范围</text>
+        <text class="coach-filter-v">¥300+ ◎</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="coach-gallery-head">
+    <view>
+      <view class="coach-h2">精英教练</view>
+      <view class="coach-sub">发现你的运动潜能</view>
+    </view>
+    <view class="coach-sort">
+      <text>按热度排序</text>
+      <text class="coach-sort-ico">↕</text>
+    </view>
+  </view>
+
+  <view class="coach-grid">
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="coach-card" data-id="{{item.id}}" bindtap="openCoach">
+        <view class="coach-card-cover">
+          <image class="coach-card-img" src="{{item.coverImage}}" mode="aspectFill" />
+          <view class="coach-card-tier">
+            <text class="coach-card-tier-t">{{item.tierLabel}}</text>
+          </view>
+        </view>
+        <view class="coach-card-body">
+          <view class="coach-card-title-row">
+            <text class="coach-card-name">{{item.name}}</text>
+            <view class="coach-card-octo">
+              <text class="coach-card-octo-t">{{item.octopusTag}}</text>
+            </view>
+          </view>
+          <text class="coach-card-exp">{{item.experience}}教龄 · {{item.title}}</text>
+          <view class="coach-card-tags">
+            <text wx:for="{{item.tags}}" wx:for-item="tg" wx:key="*this" class="coach-tag">{{tg}}</text>
+          </view>
+          <view class="coach-card-foot">
+            <view>
+              <text class="coach-card-yen">¥</text>
+              <text class="coach-card-price">{{item.pricePerHour}}</text>
+              <text class="coach-card-unit">/小时</text>
+            </view>
+            <text class="coach-card-go">›</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="bottom-nav">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view
+        class="bottom-nav__item {{item.active ? 'bottom-nav__item--active' : ''}}"
+        data-url="{{item.url}}"
+        bindtap="handleTabTap"
+      >
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+</view>

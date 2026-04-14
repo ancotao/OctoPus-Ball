@@ -17,7 +17,7 @@ export function BookingHistoryPage() {
   );
 
   return (
-    <div className="space-y-4 pb-28">
+    <div className="space-y-4 pb-8">
       {list.length === 0 ? (
         <p className="text-center text-on-surface-variant font-bold py-16">
           暂无预约记录
