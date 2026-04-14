@@ -15,8 +15,9 @@ export function RechargePage({ onBack }: RechargeProps) {
   const [custom, setCustom] = useState('');
 
   const applyRecharge = async (amount: number, bonus: number) => {
-    const { newBalance } = await recharge(amount, bonus);
-    dispatch({ type: 'UPDATE_USER', user: { balance: newBalance } });
+    const { delta } = await recharge(amount, bonus);
+    dispatch({ type: 'ADD_BALANCE', delta });
+    const newBalance = state.user.balance + delta;
     showToast(`充值成功！当前余额 ¥${newBalance}`);
     onBack();
   };

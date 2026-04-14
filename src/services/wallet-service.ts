@@ -1,24 +1,19 @@
-import { mockUser } from '../data/mock-user';
+/** 钱包服务 — 纯计算，不 mutate 任何模块变量，由调用方 dispatch ADD_BALANCE 到 AppContext */
 
 export async function recharge(
   amount: number,
   bonus: number,
-): Promise<{ newBalance: number }> {
-  mockUser.balance += amount + bonus;
-  return { newBalance: mockUser.balance };
+): Promise<{ delta: number }> {
+  return { delta: amount + bonus };
 }
 
 export async function deduct(
+  currentBalance: number,
   amount: number,
   _reason: string,
-): Promise<{ newBalance: number }> {
-  if (mockUser.balance < amount) {
+): Promise<{ delta: number }> {
+  if (currentBalance < amount) {
     throw new Error('余额不足');
   }
-  mockUser.balance -= amount;
-  return { newBalance: mockUser.balance };
-}
-
-export async function getBalance(): Promise<number> {
-  return mockUser.balance;
+  return { delta: -amount };
 }

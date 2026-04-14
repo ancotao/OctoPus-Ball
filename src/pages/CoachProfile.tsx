@@ -6,7 +6,7 @@ import { Modal } from '../components/Modal';
 import { useApp } from '../store/app-context';
 import { useToast } from '../components/toast-context';
 import { createBooking, getBookings } from '../services/booking-service';
-import { deduct, getBalance } from '../services/wallet-service';
+import { deduct } from '../services/wallet-service';
 
 interface CoachProfileProps {
   coach: Coach;
@@ -35,15 +35,17 @@ export const CoachProfile = ({ coach }: CoachProfileProps) => {
       return;
     }
     const venueFee = Math.min(500, Math.round(coach.price * 1.2));
+    let delta: number;
     try {
-      await deduct(venueFee, '预约场租');
+      const result = await deduct(user.balance, venueFee, '预约场租');
+      delta = result.delta;
     } catch {
       showToast('余额不足，请先充值');
       return;
     }
     const sport = coach.sports[0] ?? '网球';
     const dateStr = `2026-04-${String(selectedDate).padStart(2, '0')}`;
-    await createBooking({
+    const newBooking = await createBooking({
       userId: user.id,
       coachId: coach.id,
       coachName: coach.name,
@@ -53,12 +55,11 @@ export const CoachProfile = ({ coach }: CoachProfileProps) => {
       startTime: selectedTime,
       endTime: addOneHour(selectedTime),
       zone: coach.currentZone ?? `${sport}区`,
+      storeId: coach.storeId,
       venueFee,
     });
-    const all = await getBookings(user.id);
-    dispatch({ type: 'SET_BOOKINGS', bookings: all });
-    const bal = await getBalance();
-    dispatch({ type: 'UPDATE_USER', user: { balance: bal } });
+    dispatch({ type: 'ADD_BOOKING', booking: newBooking });
+    dispatch({ type: 'ADD_BALANCE', delta });
     showToast(`预约成功！${dateStr} ${selectedTime} · ${coach.name}`);
     setIsBookModalOpen(false);
   };

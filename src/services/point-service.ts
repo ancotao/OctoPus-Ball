@@ -1,6 +1,6 @@
+/** 战力积分服务 — 纯计算，不 mutate 任何模块变量，由调用方 dispatch ADD_POINTS 到 AppContext */
 import type { MemberRank, PointAction, PointRecord } from '../types';
 import { RANK_TIERS } from '../types';
-import { mockUser } from '../data/mock-user';
 
 const pointHistory: PointRecord[] = [
   {
@@ -45,25 +45,26 @@ const pointHistory: PointRecord[] = [
   },
 ];
 
+/**
+ * 记录积分变动并返回 delta，由调用方 dispatch ADD_POINTS 到 AppContext。
+ * points 为负数表示扣分（战力不会低于 0，由 reducer 保证）。
+ */
 export async function addPoints(
+  userId: string,
   action: PointAction,
   points: number,
   description: string,
-): Promise<PointRecord> {
+): Promise<{ record: PointRecord; delta: number }> {
   const record: PointRecord = {
     id: `pt-${Date.now()}`,
-    userId: mockUser.id,
+    userId,
     action,
     points,
     description,
     createdAt: new Date().toISOString(),
   };
-
   pointHistory.unshift(record);
-  mockUser.battlePoints += points;
-  mockUser.rank = calculateRank(mockUser.battlePoints);
-
-  return record;
+  return { record, delta: points };
 }
 
 export async function getPointHistory(userId: string): Promise<PointRecord[]> {
