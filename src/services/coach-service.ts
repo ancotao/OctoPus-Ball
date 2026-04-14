@@ -2,6 +2,7 @@ import type { Coach, CoachBadge, CoachScheduleSlot, SportType } from '../types';
 import { mockCoaches } from '../data/mock-coaches';
 
 export interface CoachFilters {
+  storeId?: string;
   sport?: SportType;
   badge?: CoachBadge;
   minPrice?: number;
@@ -14,6 +15,9 @@ export async function getCoaches(filters?: CoachFilters): Promise<Coach[]> {
   let result = [...mockCoaches];
 
   if (filters) {
+    if (filters.storeId) {
+      result = result.filter((c) => c.storeId === filters.storeId);
+    }
     if (filters.sport) {
       result = result.filter((c) => c.sports.includes(filters.sport!));
     }

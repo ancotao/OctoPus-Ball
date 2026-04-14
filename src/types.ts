@@ -242,6 +242,21 @@ export interface PartnerRequest {
   createdAt: string;
 }
 
+// ===== 门店 =====
+export type StoreStatus = 'active' | 'suspended' | 'closed';
+
+export interface Store {
+  id: string;
+  brandId: string;
+  franchiseeId?: string;
+  name: string;
+  address: string;
+  phone: string;
+  status: StoreStatus;
+  sports: SportType[];
+  businessHours: string;
+}
+
 // ===== 场馆区域 =====
 export interface VenueZone {
   id: string;
