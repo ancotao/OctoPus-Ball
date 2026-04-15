@@ -75,6 +75,10 @@ flowchart LR
     MAP["地图定位（可选）"]
   end
 
+  subgraph access["门禁硬件层"]
+    GATE["门禁设备\n刷脸 / 扫码终端"]
+  end
+
   M -->|HTTPS| GW
   A -->|HTTPS| GW
   GW --> APP
@@ -85,6 +89,8 @@ flowchart LR
   APP -->|上传 / 读取| OSS
   APP -.->|短信验证码| SMS
   APP -.->|定位推荐门店| MAP
+  GATE -->|进/离场事件回调 HTTPS| GW
+  APP -->|开门指令| GATE
 ```
 
 **关键边界原则：**
@@ -240,6 +246,10 @@ flowchart TB
 | `BOOKING_NOT_CANCELABLE` | 当前状态不允许取消 | 上课中取消 |
 | `QUOTA_EXCEEDED` | 副卡月度额度已用完 | 副卡消费 |
 | `WALLET_INSUFFICIENT` | 余额不足 | 进场/充值扣费 |
+| `ACCESS_DENIED_FROZEN` | 会员卡已冻结 | 门禁进场拒绝 |
+| `ACCESS_DENIED_CROSS_STORE` | 跨店门禁扫码 | 门禁进场拒绝 |
+| `ACCESS_TIMEOUT` | 开门指令超时（>1.5s）| 门禁响应超时 |
+| `GATE_DEVICE_OFFLINE` | 门禁设备离线 | 门禁回调不可达 |
 
 ---
 
@@ -253,7 +263,8 @@ flowchart TB
 | **身份与账号** | `User` / `GuestSession` / `UserRole` | 主线 1、§2 权限 |
 | **教练与资质** | `Coach` / `CoachSchedule` | 教练 Tab、入驻审核、排班 |
 | **预约与履约** | `Booking` / `CancelRecord` | 主线 2、4.1.1、6.3 |
-| **进场与核销** | `LessonSession` / `QrNonce` | 主线 3、4.1.2、5.9 |
+| **进场与核销** | `VenueSession` / `LessonSession` / `QrNonce` | 主线 3、4.1.2、5.9、5.11 |
+| **门禁适配器** | `AccessEvent` / `GateDevice` | §5.11、9.6 |
 | **计费与钱包** | `WalletAccount` / `LedgerEntry` / `MembershipCard` | §7、副卡 7.5 |
 | **副卡** | `SubCard` / `SubCardQuota` | 主线 6 |
 | **搭子社交** | `PartnerDemand` / `PartnerMatch` | §5.3 |
@@ -323,7 +334,75 @@ LessonSession ──1:0..1──→ LessonReview
 LessonSession ──N:1──→ CombatLedger（战力入账）
 ```
 
-### 7.3 核销码令牌设计
+### 7.3 VenueSession（进场会话）与计费时间模型
+
+`VenueSession` 是本次进场的完整生命周期记录，是计费时间决策的**数据权威来源**。
+
+```
+VenueSession {
+  id                  // 唯一 ID
+  userId              // 进场用户
+  storeId             // 归属门店（进场时校验，不可修改）
+  bookingId?          // 关联预约单（散客进场为空）
+  lessonSessionId?    // 关联课程核销（有上课才有）
+
+  // ── 门禁时间（由门禁适配器写入，可为空） ──
+  accessAt?           // 门禁进场时间（刷脸/扫码通过门禁时）
+  exitAt?             // 门禁离场时间
+
+  // ── 预约计划时间（预约进场时从 Booking 拷贝） ──
+  scheduledStartAt?   // 预约开始时间
+  scheduledEndAt?     // 预约结束时间
+
+  // ── 课程时间（有上课时从 LessonSession 同步） ──
+  lessonStartedAt?    // 教练点击「开始上课」时间
+
+  // ── 计费决策字段（由结算服务计算并写入） ──
+  billingStartAt      // = MIN(accessAt, lessonStartedAt, scheduledStartAt)
+  billingEndAt        // = MAX(scheduledEndAt, exitAt) 或超时强制结算时间
+  billingMinutes      // 实际计费分钟数（向上取整）
+  billingAmount       // 应扣金额（月/年卡为0）
+  status              // active | settled | force_settled | void
+}
+```
+
+**计费时间决策算法：**
+
+```
+// 计费开始：取三者最早（NULL 视为 +∞ 不参与 MIN）
+billingStartAt = MIN(
+  accessAt        ?? +∞,
+  lessonStartedAt ?? +∞,
+  scheduledStartAt   // 必有（无预约散客以 accessAt 为唯一起点）
+)
+
+// 计费结束：取两者最晚（NULL 视为 -∞ 不参与 MAX）
+billingEndAt = MAX(
+  scheduledEndAt     ?? -∞,
+  exitAt             ?? -∞
+)
+// 若两者均为空（无预约且无门禁）→ 以教练「结束课程」时间为 billingEndAt
+// 若超时 60min 仍未结算 → 系统强制以当时服务器时间作为 billingEndAt（force_settled）
+```
+
+**门禁适配器（AccessEvent）：**
+
+```
+AccessEvent {
+  id
+  deviceId      // 门禁设备标识
+  storeId       // 归属门店
+  userId        // 识别到的用户（刷脸匹配或扫码解析）
+  direction     // IN | OUT
+  method        // FACE | QR_CODE | CARD
+  eventAt       // 设备本地时间（参考）
+  receivedAt    // 服务端收到回调时的服务器时间（计费权威时间）
+  rawPayload    // 原始设备回调 JSON（审计用）
+  idempotencyKey // (deviceId, direction, eventAt) 去重键
+}
+```
+
+
 
 令牌为短期签名 JWT 或 HMAC 令牌，载荷：
 
@@ -427,6 +506,59 @@ sequenceDiagram
   → 写 LedgerEntry {storeId, bizType=SUB_CARD_CONSUME, actorId=副卡userId, ownerId=主卡userId}
   → 累加副卡本月已消费额度
   → 发通知事件 → 主卡收到消费提醒
+```
+
+### 8.5 门禁进场与离场结算
+
+```mermaid
+sequenceDiagram
+  participant G as 门禁设备
+  participant GA as 门禁适配器
+  participant VS as 进场服务
+  participant MS as 会员卡钱包服务
+  participant BS as 结算服务
+  participant NS as 通知服务
+
+  G->>GA: 进场事件回调 {deviceId, userId, direction=IN, eventAt}
+  GA->>GA: 幂等检查 (deviceId, IN, eventAt)
+  GA->>GA: 写 AccessEvent {receivedAt=now()}
+  GA->>VS: 触发进场流程 {userId, storeId, accessAt=receivedAt}
+
+  VS->>MS: 权益校验（卡状态/余额/跨店）
+  alt 权益通过
+    MS-->>VS: 通过，计时卡冻结余额
+    VS->>VS: 创建/更新 VenueSession {accessAt}
+    VS->>VS: 重算 billingStartAt = MIN(accessAt, lessonStartedAt, scheduledStartAt)
+    VS->>G: 开门指令
+    VS->>NS: 推送「已进场」通知
+  else 权益不足
+    VS->>G: 拒绝开门
+    VS->>NS: 推送拒绝原因
+  end
+
+  Note over G,NS: --- 用户运动中 ---
+
+  G->>GA: 离场事件回调 {deviceId, userId, direction=OUT, eventAt}
+  GA->>GA: 幂等检查 + 写 AccessEvent {receivedAt=now()}
+  GA->>VS: 触发离场流程 {userId, storeId, exitAt=receivedAt}
+  VS->>VS: 更新 VenueSession {exitAt}
+  VS->>VS: 计算 billingEndAt = MAX(scheduledEndAt, exitAt)
+  VS->>BS: 触发结算 {billingStartAt, billingEndAt}
+  BS->>BS: billingMinutes = CEIL((billingEndAt - billingStartAt) / 60)
+  BS->>MS: 扣费（月/年卡跳过）写 LedgerEntry
+  BS->>NS: 推送消费通知（含时长与金额）
+```
+
+**超时强制结算（无门禁离场信号）：**
+
+```
+定时任务每 5 分钟扫描：
+  VenueSession WHERE status=active AND scheduledEndAt < now() - 15min
+  → 发推送「您似乎还在场馆，请及时离场」
+
+  VenueSession WHERE status=active AND scheduledEndAt < now() - 60min
+  → billingEndAt = now()，status = force_settled
+  → 扣费 + 推送「已超时自动结算」
 ```
 
 ### 8.4 跨店使用与拦截
@@ -664,9 +796,9 @@ infra/
 
 | 版本 | 数据模型 / API | 前端能力 | 预估周期 |
 |------|---------------|----------|----------|
-| **V1.0** | `brandId / storeId / franchiseeId` 三层模型全量建立；全部核心域 API | 会员端 + 教练端完整闭环；门店单店后台完整能力；轻管理最小闭环；总部后台**只读汇总**基础版 | 14–16 周 |
-| **V1.1** | 分时定价配置；教练排行榜读模型 | 分时定价 UI；推送策略优化；数据分析增强；轻管理巡店能力增强 | +4 周 |
-| **V2.0** | 人脸门禁适配器（新增，不污染核心） | 人脸识别门禁对接；智能搭子匹配；AI 运动建议 | +8 周 |
+| **V1.0** | `brandId / storeId / franchiseeId` 三层模型；`VenueSession` 完整字段（含门禁预留字段）；`billingStartAt/billingEndAt` 决策逻辑（无门禁路径） | 扫码进场（无门禁）完整闭环；会员端 + 教练端；门店单店后台 | 14–16 周 |
+| **V1.1** | 分时定价；教练排行榜读模型 | 分时定价 UI；推送策略优化；数据分析增强 | +4 周 |
+| **V2.0** | **门禁适配器层**（`AccessEvent` + `GateDevice`）；计费时间决策切换为有门禁路径；人脸数据合规流程 | 刷脸/扫码门禁进场；超时自动结算；门禁设备管理后台；智能搭子匹配；AI 运动建议 | +8 周 |
 | **V2.5** | 加盟商全生命周期；多店对账分账；策略下发完整模型 | 总部后台完整能力（合同/策略/督导）；加盟商全流程；品牌汇总看板 | +6 周 |
 | **V3.0** | 赛事、直播、商城扩展 | 馆内联赛；直播；运动装备电商 | 待定 |
 
